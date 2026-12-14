@@ -74,7 +74,7 @@ export function Hero() {
       </div>
 
       <div className="wrap relative flex flex-1 flex-col justify-end pb-8 pt-[50svh] md:pb-10 md:pt-0">
-        <h1 className="display mix-blend-difference text-[clamp(1.85rem,9.4vw,8.5rem)] text-ivory">
+        <h1 className="display normal-case mix-blend-difference text-[clamp(1.85rem,9.4vw,8.5rem)] text-ivory">
           <span className="sr-only">{`${hero.first} ${hero.last}`}</span>
           <span aria-hidden className="block" style={{ translate: 'calc(var(--p, 0) * -12vw) 0' }}>
             <Letters text={hero.first} delay={350} />

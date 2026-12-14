@@ -33,7 +33,7 @@ export function Footer() {
       </div>
       <p
         aria-hidden
-        className="display mt-16 select-none whitespace-nowrap text-center text-[11.4vw] leading-[0.8] text-ivory md:mt-24"
+        className="display mt-16 select-none normal-case whitespace-nowrap text-center text-[11.4vw] leading-[0.8] text-ivory md:mt-24"
       >
         {hero.last}
       </p>
