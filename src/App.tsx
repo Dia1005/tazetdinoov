@@ -27,7 +27,7 @@ export default function App() {
     <>
       <a
         href="#main"
-        className="label sr-only z-[90] bg-lime px-4 py-3 text-obsidian focus:not-sr-only focus:fixed focus:left-4 focus:top-4"
+        className="label sr-only z-[90] bg-accent px-4 py-3 text-ivory focus:not-sr-only focus:fixed focus:left-4 focus:top-4"
       >
         {ui.skip}
       </a>

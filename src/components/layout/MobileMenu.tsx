@@ -51,7 +51,7 @@ export function MobileMenu({ open, onClose, active }: Props) {
         <Navigation
           active={active}
           onNavigate={onClose}
-          className="display flex flex-col gap-1 text-[clamp(3rem,15vw,5rem)]"
+          className="display flex flex-col gap-1 text-[clamp(2.1rem,11vw,3.8rem)]"
           itemClassName="py-1"
         />
       </nav>

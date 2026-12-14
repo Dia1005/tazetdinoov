@@ -83,7 +83,7 @@ export function Lightbox({ items, index, onChange }: Props) {
         <button
           ref={closeRef}
           onClick={close}
-          className="flex h-11 w-11 items-center justify-center rounded-full border border-ivory/25 transition hover:border-lime hover:text-lime"
+          className="flex h-11 w-11 items-center justify-center rounded-full border border-ivory/25 transition hover:border-accent hover:text-accent"
           aria-label={ui.gallery.close}
         >
           <X size={18} />
@@ -112,14 +112,14 @@ export function Lightbox({ items, index, onChange }: Props) {
           <>
             <button
               onClick={(e) => (e.stopPropagation(), go(-1))}
-              className="absolute left-3 top-1/2 hidden h-12 w-12 -translate-y-1/2 items-center justify-center rounded-full border border-ivory/25 bg-obsidian/60 transition hover:border-lime hover:text-lime md:flex md:left-8"
+              className="absolute left-3 top-1/2 hidden h-12 w-12 -translate-y-1/2 items-center justify-center rounded-full border border-ivory/25 bg-obsidian/60 transition hover:border-accent hover:text-accent md:flex md:left-8"
               aria-label={ui.gallery.prev}
             >
               <ArrowLeft size={18} />
             </button>
             <button
               onClick={(e) => (e.stopPropagation(), go(1))}
-              className="absolute right-3 top-1/2 hidden h-12 w-12 -translate-y-1/2 items-center justify-center rounded-full border border-ivory/25 bg-obsidian/60 transition hover:border-lime hover:text-lime md:flex md:right-8"
+              className="absolute right-3 top-1/2 hidden h-12 w-12 -translate-y-1/2 items-center justify-center rounded-full border border-ivory/25 bg-obsidian/60 transition hover:border-accent hover:text-accent md:flex md:right-8"
               aria-label={ui.gallery.next}
             >
               <ArrowRight size={18} />

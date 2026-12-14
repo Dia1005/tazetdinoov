@@ -25,7 +25,7 @@ export function Footer() {
             className="label group inline-flex min-h-11 items-center gap-3 text-[12px] text-ivory/70 hover:text-ivory"
           >
             {footer.backToTop}
-            <span className="flex h-10 w-10 items-center justify-center rounded-full border border-ivory/25 transition group-hover:-translate-y-1 group-hover:border-lime group-hover:text-lime">
+            <span className="flex h-10 w-10 items-center justify-center rounded-full border border-ivory/25 transition group-hover:-translate-y-1 group-hover:border-accent group-hover:text-accent">
               <ArrowUp size={16} aria-hidden />
             </span>
           </a>
@@ -33,7 +33,7 @@ export function Footer() {
       </div>
       <p
         aria-hidden
-        className="display mt-16 select-none whitespace-nowrap text-center text-[15.2vw] leading-[0.8] text-ivory md:mt-24"
+        className="display mt-16 select-none whitespace-nowrap text-center text-[11.4vw] leading-[0.8] text-ivory md:mt-24"
       >
         {hero.last}
       </p>

@@ -48,11 +48,11 @@ export function Cursor() {
     <div ref={ref} aria-hidden className="pointer-events-none fixed left-0 top-0 z-[80]">
       <div
         className={`-translate-x-1/2 -translate-y-1/2 flex items-center justify-center rounded-full transition-[width,height,background-color] duration-500 ease-[var(--ease-out-expo)] ${
-          label ? 'h-24 w-24 bg-lime' : 'h-2 w-2 bg-lime'
+          label ? 'h-24 w-24 bg-accent' : 'h-2 w-2 bg-accent'
         }`}
       >
         <span
-          className={`label px-2 text-center text-[9px] text-obsidian transition-opacity duration-300 ${label ? 'opacity-100' : 'opacity-0'}`}
+          className={`label px-2 text-center text-[9px] text-ivory transition-opacity duration-300 ${label ? 'opacity-100' : 'opacity-0'}`}
         >
           {label}
         </span>

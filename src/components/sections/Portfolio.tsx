@@ -72,9 +72,9 @@ export function Portfolio() {
         </ul>
 
         <div className="mt-20 flex flex-col items-start gap-6 md:mt-32 md:flex-row md:items-center md:justify-between">
-          <p className="display text-[clamp(1.75rem,1rem+2.5vw,3rem)] tracking-[-0.03em]">
+          <p className="display text-[clamp(1.35rem,0.8rem+1.9vw,2.3rem)] tracking-[-0.03em]">
             {portfolio.closingLead}{' '}
-            <span className="serif normal-case italic tracking-normal text-lime">
+            <span className="serif normal-case italic tracking-normal text-accent">
               {portfolio.closingFrame} {String(items.length + 1).padStart(2, '0')}.
             </span>
           </p>
@@ -114,7 +114,7 @@ function PortfolioItem({
       </div>
       <span className="label mt-3 flex justify-between gap-4 text-[10px] text-ivory/45 transition-colors group-hover:text-ivory">
         <span className="flex gap-3">
-          <span className="text-lime/80">({String(index + 1).padStart(2, '0')})</span>
+          <span className="text-accent/80">({String(index + 1).padStart(2, '0')})</span>
           {caption && <span>{caption}</span>}
         </span>
         <span className="hidden shrink-0 opacity-0 transition-opacity group-hover:opacity-100 md:inline">

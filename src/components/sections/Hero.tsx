@@ -95,13 +95,13 @@ export function Hero() {
       >
         <p className="label text-ivory/55">{hero.labels[0]}</p>
         <p className="label flex items-center gap-2 text-ivory/55">
-          <span className="inline-block h-1.5 w-1.5 rounded-full bg-lime motion-safe:animate-[blink_1.4s_steps(1)_infinite]" />
+          <span className="inline-block h-1.5 w-1.5 rounded-full bg-accent motion-safe:animate-[blink_1.4s_steps(1)_infinite]" />
           {hero.labels[1]}
         </p>
       </div>
 
       <div className="wrap relative flex flex-1 flex-col justify-end pb-8 pt-[50svh] md:pb-10 md:pt-0">
-        <h1 className="display mix-blend-difference text-[clamp(3rem,12.4vw,11rem)] text-ivory">
+        <h1 className="display mix-blend-difference text-[clamp(1.85rem,9.4vw,8.5rem)] text-ivory">
           <span className="sr-only">{`${hero.first} ${hero.last}`}</span>
           <span aria-hidden className="block" style={{ translate: 'calc(var(--p, 0) * -12vw) 0' }}>
             <Letters text={hero.first} delay={50} />

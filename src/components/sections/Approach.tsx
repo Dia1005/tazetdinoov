@@ -53,9 +53,9 @@ export function Approach() {
           </SectionLabel>
           <h2
             id="approach-title"
-            className="display mb-12 max-w-[11ch] text-[clamp(2.5rem,1rem+4.6vw,5.5rem)] md:mb-[6vh]"
+            className="display mb-12 max-w-[11ch] text-[clamp(1.85rem,0.8rem+3.5vw,4.2rem)] md:mb-[6vh]"
           >
-            {approach.heading} <span className="text-lime">{approach.headingAccent}</span>
+            {approach.heading} <span className="text-accent">{approach.headingAccent}</span>
           </h2>
 
           <ol className="relative flex flex-col gap-10 md:max-w-[58vw] md:gap-[4.5vh]">
@@ -72,10 +72,10 @@ export function Approach() {
                   className="approach-item fade-up grid grid-cols-[auto_1fr] gap-x-5 md:gap-x-8"
                   style={{ ...vars, '--i': i } as CSSProperties}
                 >
-                  <span className="label pt-3 text-lime md:pt-5">0{i + 1}</span>
+                  <span className="label pt-3 text-accent md:pt-5">0{i + 1}</span>
                   <div>
                     <h3
-                      className="serif text-[clamp(2.75rem,1rem+5vw,6.25rem)] leading-[0.9]"
+                      className="serif text-[clamp(2rem,0.8rem+3.85vw,4.8rem)] leading-[0.9]"
                       aria-label={p.title}
                     >
                       {[...p.title].map((ch, k) => (
@@ -102,7 +102,7 @@ export function Approach() {
           aria-hidden
           className="absolute bottom-10 left-[var(--gutter)] hidden h-px w-40 bg-ivory/15 md:block"
         >
-          <div className="h-full origin-left bg-lime" style={{ scale: 'var(--p, 0) 1' }} />
+          <div className="h-full origin-left bg-accent" style={{ scale: 'var(--p, 0) 1' }} />
         </div>
       </div>
     </section>

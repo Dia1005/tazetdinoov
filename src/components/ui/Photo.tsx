@@ -111,7 +111,7 @@ function PlaceholderArt({ id }: { id: string }) {
         <span>{id.replace(/-/g, ' ')}</span>
         <span>
           rec
-          <span className="ml-1 inline-block h-1.5 w-1.5 rounded-full bg-lime align-middle motion-safe:animate-[blink_1.4s_steps(1)_infinite]" />
+          <span className="ml-1 inline-block h-1.5 w-1.5 rounded-full bg-accent align-middle motion-safe:animate-[blink_1.4s_steps(1)_infinite]" />
         </span>
       </p>
     </div>

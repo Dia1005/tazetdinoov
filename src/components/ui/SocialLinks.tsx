@@ -28,7 +28,7 @@ export function SocialLinks({ className = '' }: { className?: string }) {
             target="_blank"
             rel="noopener noreferrer"
             aria-label={`${l.aria} ${ui.newTab}`}
-            className="inline-flex min-h-11 items-center gap-1 hover:text-lime"
+            className="inline-flex min-h-11 items-center gap-1 hover:text-accent"
           >
             {l.label}
             <ArrowUpRight size={14} aria-hidden />

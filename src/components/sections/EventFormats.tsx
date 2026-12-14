@@ -24,7 +24,7 @@ export function EventFormats() {
     >
       <div ref={viewRef} className={`wrap ${viewClass}`}>
         <div className="grid grid-cols-1 gap-8 md:grid-cols-12 md:items-end">
-          <div className="md:col-span-8">
+          <div className="md:col-span-12 xl:col-span-8">
             <SectionLabel index="02" className="mb-8 text-ivory/60">
               {formats.label}
             </SectionLabel>
@@ -54,14 +54,14 @@ export function EventFormats() {
                 type="button"
                 onClick={() => goToContact(formatValue[item.id])}
                 data-cursor={ui.cursor.format}
-                className="group relative flex h-full w-full min-w-0 flex-col overflow-hidden border border-ivory/10 bg-graphite/40 text-left transition-colors duration-500 hover:border-lime/60"
+                className="group relative flex h-full w-full min-w-0 flex-col overflow-hidden border border-ivory/10 bg-graphite/40 text-left transition-colors duration-500 hover:border-accent/60"
                 aria-label={`${item.title}: ${item.text} ${formats.cardAction}.`}
               >
                 <div className="flex items-start justify-between p-5">
-                  <span className="display text-5xl text-ivory/15 transition-colors duration-500 group-hover:text-lime">
+                  <span className="display text-5xl text-ivory/15 transition-colors duration-500 group-hover:text-accent">
                     0{i + 1}
                   </span>
-                  <span className="flex h-11 w-11 items-center justify-center rounded-full border border-ivory/20 transition duration-500 ease-[var(--ease-out-expo)] group-hover:rotate-45 group-hover:border-lime group-hover:bg-lime group-hover:text-obsidian">
+                  <span className="flex h-11 w-11 items-center justify-center rounded-full border border-ivory/20 transition duration-500 ease-[var(--ease-out-expo)] group-hover:rotate-45 group-hover:border-accent group-hover:bg-accent group-hover:text-ivory">
                     <ArrowUpRight size={18} aria-hidden />
                   </span>
                 </div>
@@ -75,14 +75,14 @@ export function EventFormats() {
                   </div>
                 </div>
                 <div className="flex flex-1 flex-col gap-3 p-5 pt-6">
-                  <h3 className="display text-[1.75rem] leading-[0.95] tracking-[-0.03em] transition-transform duration-500 ease-[var(--ease-out-expo)] group-hover:translate-x-1.5">
+                  <h3 className="display text-[1.15rem] leading-[1] tracking-[-0.03em] transition-transform duration-500 ease-[var(--ease-out-expo)] group-hover:translate-x-1.5">
                     {item.title}
                   </h3>
                   <p className="text-[0.95rem] leading-snug text-ivory/60">{item.text}</p>
                 </div>
                 <span
                   aria-hidden
-                  className="absolute inset-x-0 bottom-0 h-1 origin-left scale-x-0 bg-lime transition-transform duration-700 ease-[var(--ease-out-expo)] group-hover:scale-x-100"
+                  className="absolute inset-x-0 bottom-0 h-1 origin-left scale-x-0 bg-accent transition-transform duration-700 ease-[var(--ease-out-expo)] group-hover:scale-x-100"
                 />
               </button>
             </li>
@@ -93,7 +93,7 @@ export function EventFormats() {
           className="fade-up mt-20 flex flex-col items-start justify-between gap-6 border-t border-ivory/10 pt-10 md:mt-40 md:flex-row md:items-center"
           style={{ '--i': 6 } as React.CSSProperties}
         >
-          <p className="display text-[clamp(1.75rem,1rem+2.5vw,3rem)] tracking-[-0.03em]">
+          <p className="display text-[clamp(1.35rem,0.8rem+1.9vw,2.3rem)] tracking-[-0.03em]">
             {formats.ctaLead}
           </p>
           <Button onClick={() => goToContact('Другое')}>{formats.cta}</Button>

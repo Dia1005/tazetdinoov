@@ -22,7 +22,7 @@ export function About() {
           <SectionLabel index="01">{about.label}</SectionLabel>
           <span
             aria-hidden
-            className="display text-[clamp(4rem,14vw,13rem)] leading-[0.7] text-obsidian/[0.07]"
+            className="display text-[clamp(3rem,10.8vw,10rem)] leading-[0.7] text-obsidian/[0.07]"
           >
             01
           </span>
@@ -70,7 +70,7 @@ export function About() {
                 {about.highlight.split('. ').map((s, i, a) => (
                   <span key={i} className="block">
                     {i === 1 && (
-                      <span className="mr-2 inline-block h-[0.5em] w-[0.5em] rounded-full bg-lime align-middle ring-1 ring-obsidian" />
+                      <span className="mr-2 inline-block h-[0.5em] w-[0.5em] rounded-full bg-accent align-middle ring-1 ring-obsidian" />
                     )}
                     {s}
                     {i < a.length - 1 ? '.' : ''}

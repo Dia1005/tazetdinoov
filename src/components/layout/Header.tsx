@@ -33,11 +33,11 @@ export function Header() {
         <div className="wrap flex h-[var(--header-h)] items-center justify-between gap-6">
           <a
             href="#top"
-            className="label group flex items-center gap-2 text-[12px] text-ivory"
+            className="label group flex items-center gap-2 whitespace-nowrap text-[10.5px] text-ivory sm:text-[12px]"
             aria-label={ui.home}
             data-cursor={ui.cursor.home}
           >
-            <span className="inline-block h-2 w-2 rounded-full bg-lime transition-transform duration-500 group-hover:scale-[2.2]" />
+            <span className="inline-block h-2 w-2 rounded-full bg-accent transition-transform duration-500 group-hover:scale-[2.2]" />
             {siteConfig.name}
           </a>
           <nav aria-label={ui.mainNav} className="hidden md:block">

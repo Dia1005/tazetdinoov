@@ -37,17 +37,17 @@ export function BookingProcess() {
             >
               <span
                 aria-hidden
-                className={`absolute left-0 top-0 flex h-[23px] w-[23px] items-center justify-center rounded-full border border-obsidian ${i === 2 ? 'bg-lime' : 'bg-ivory'}`}
+                className={`absolute left-0 top-0 flex h-[23px] w-[23px] items-center justify-center rounded-full border border-obsidian ${i === 2 ? 'bg-accent' : 'bg-ivory'}`}
               >
                 <span className="h-1.5 w-1.5 rounded-full bg-obsidian" />
               </span>
               <p
                 aria-hidden
-                className="display text-[clamp(4.5rem,3.5rem+5vw,9rem)] leading-[0.8] text-obsidian/[0.12] md:mt-14"
+                className="display text-[clamp(3.5rem,2.7rem+3.8vw,7rem)] leading-[0.8] text-obsidian/[0.12] md:mt-14"
               >
                 0{i + 1}
               </p>
-              <h3 className="display mt-4 text-[clamp(1.75rem,1.2rem+1.4vw,2.5rem)] tracking-[-0.03em] md:mt-6 leading-[0.95]">
+              <h3 className="display mt-4 text-[clamp(1.3rem,0.95rem+1vw,1.9rem)] tracking-[-0.03em] md:mt-6 leading-[0.95]">
                 {s.title}
               </h3>
               <p className="mt-3 max-w-xs text-obsidian/70">{s.text}</p>
@@ -58,7 +58,7 @@ export function BookingProcess() {
         <div className="fade-up mt-16 md:mt-24" style={{ '--i': 6 } as React.CSSProperties}>
           <Button
             onClick={() => goToContact()}
-            className="!bg-obsidian !text-ivory before:!bg-lime hover:!text-obsidian"
+            className="!bg-obsidian !text-ivory before:!bg-accent hover:!text-ivory"
           >
             {process.cta}
           </Button>

@@ -702,7 +702,7 @@ Recommended palette:
 | -------------- | ------- | ------------------ |
 | Obsidian Black | #101010 | Main background    |
 | Soft Ivory     | #F2F0EA | Light sections     |
-| Electric Lime  | #D7FF38 | Primary accent     |
+| Electric Lime  | #E3262C (red, per client) | Primary accent     |
 | Graphite       | #292929 | Secondary surfaces |
 | Muted Grey     | #858585 | Supporting text    |
 | Pure White     | #FFFFFF | Contrast           |

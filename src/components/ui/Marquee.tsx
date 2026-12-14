@@ -11,11 +11,11 @@ export function Marquee({ text }: { text: string }) {
     </span>
   )
   return (
-    <div className="relative z-[2] -rotate-[1.5deg] overflow-hidden bg-lime py-4 text-obsidian md:py-5">
+    <div className="relative z-[2] -rotate-[1.5deg] overflow-hidden bg-accent py-4 text-ivory md:py-5">
       <p className="sr-only">{text}</p>
       <div
         aria-hidden
-        className="display flex w-max text-[clamp(1.25rem,0.8rem+1.6vw,2.25rem)] tracking-[-0.03em] motion-safe:animate-[marquee_28s_linear_infinite]"
+        className="display flex w-max text-[clamp(1rem,0.65rem+1.25vw,1.75rem)] tracking-[-0.03em] motion-safe:animate-[marquee_28s_linear_infinite]"
       >
         {chunk}
         {chunk}

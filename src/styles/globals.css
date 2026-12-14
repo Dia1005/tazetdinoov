@@ -4,12 +4,12 @@
 @theme {
   --color-obsidian: #101010;
   --color-ivory: #f2f0ea;
-  --color-lime: #d7ff38;
+  --color-accent: #e3262c;
   --color-graphite: #292929;
   --color-muted: #858585;
   --color-white: #ffffff;
 
-  --font-display: 'Geologica Variable', 'Geologica', system-ui, sans-serif;
+  --font-display: 'Unbounded Variable', 'Unbounded', system-ui, sans-serif;
   --font-sans: 'Inter Variable', 'Inter', system-ui, sans-serif;
   --font-serif: 'Cormorant Garamond', 'Times New Roman', serif;
 
@@ -41,11 +41,11 @@
     overflow-x: clip;
   }
   ::selection {
-    background: var(--color-lime);
-    color: var(--color-obsidian);
+    background: var(--color-accent);
+    color: var(--color-ivory);
   }
   :focus-visible {
-    outline: 2px solid var(--color-lime);
+    outline: 2px solid var(--color-accent);
     outline-offset: 4px;
     border-radius: 2px;
   }
@@ -72,8 +72,11 @@
   .display {
     font-family: var(--font-display);
     font-weight: 600;
-    letter-spacing: -0.045em;
-    line-height: 0.86;
+    /* Slanted like the client's reference artwork (Unbounded has no italic: synthesized) */
+    font-style: italic;
+    font-synthesis: style;
+    letter-spacing: -0.04em;
+    line-height: 0.9;
     text-transform: uppercase;
   }
   .serif {
@@ -90,7 +93,7 @@
     text-transform: uppercase;
   }
   .section-heading {
-    font-size: clamp(2.75rem, 1.2rem + 6.4vw, 6.25rem);
+    font-size: clamp(1.75rem, 0.9rem + 4.8vw, 4.8rem);
   }
 
   /* Buttons */
@@ -139,11 +142,14 @@
     transform: translateX(4px) rotate(-45deg);
   }
   .btn-primary {
-    background: var(--color-lime);
-    color: var(--color-obsidian);
+    background: var(--color-accent);
+    color: var(--color-ivory);
   }
   .btn-primary::before {
     background: var(--color-ivory);
+  }
+  .btn-primary:hover {
+    color: var(--color-obsidian);
   }
   .btn-ghost {
     border: 1px solid color-mix(in oklab, currentColor 35%, transparent);
@@ -194,7 +200,7 @@
   }
   .field-input:focus {
     outline: none;
-    border-color: var(--color-lime);
+    border-color: var(--color-accent);
   }
   .field-input[aria-invalid='true'] {
     border-color: #ff6b5a;
@@ -251,7 +257,7 @@
   animation: grain 1.2s steps(4) infinite;
 }
 
-/* The halo ring from the reference — ivory with a lime glow */
+/* The halo ring from the reference — ivory with a red glow */
 .halo {
   position: absolute;
   aspect-ratio: 1;
@@ -259,9 +265,9 @@
   border: clamp(6px, 0.9vw, 14px) solid var(--color-ivory);
   box-shadow:
     0 0 24px rgb(242 240 234 / 0.45),
-    0 0 80px rgb(215 255 56 / 0.18),
+    0 0 80px rgb(227 38 44 / 0.18),
     inset 0 0 24px rgb(242 240 234 / 0.35),
-    inset 0 0 80px rgb(215 255 56 / 0.12);
+    inset 0 0 80px rgb(227 38 44 / 0.12);
 }
 
 .light {

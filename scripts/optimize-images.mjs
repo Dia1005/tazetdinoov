@@ -42,7 +42,7 @@ const portrait = await sharp(`${SRC}/hero-portrait.jpg`)
   .toBuffer()
 const label = Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="640" height="630">
   <style>.d{font:700 76px 'Helvetica Neue',Arial,sans-serif;fill:#F2F0EA;letter-spacing:-3px}
-  .l{font:500 20px Arial,sans-serif;fill:#D7FF38;letter-spacing:4px}
+  .l{font:500 20px Arial,sans-serif;fill:#E3262C;letter-spacing:4px}
   .s{font:italic 34px Georgia,serif;fill:#F2F0EA;opacity:.75}</style>
   <text x="64" y="110" class="l">ВЕДУЩИЙ МЕРОПРИЯТИЙ</text>
   <text x="60" y="380" class="d">ДАНИИЛ</text>
