@@ -10,13 +10,14 @@ import { BookingProcess } from './components/sections/BookingProcess'
 import { Contact } from './components/sections/Contact'
 import { Cursor } from './components/ui/Cursor'
 import { Marquee } from './components/ui/Marquee'
+import { marquee, ui } from './data/siteContent'
 
 export default function App() {
   // Easter egg: the tab misses you.
   useEffect(() => {
     const title = document.title
     const onVis = () => {
-      document.title = document.hidden ? 'Psst… the party’s still here' : title
+      document.title = document.hidden ? ui.tabAway : title
     }
     document.addEventListener('visibilitychange', onVis)
     return () => document.removeEventListener('visibilitychange', onVis)
@@ -28,7 +29,7 @@ export default function App() {
         href="#main"
         className="label sr-only z-[90] bg-lime px-4 py-3 text-obsidian focus:not-sr-only focus:fixed focus:left-4 focus:top-4"
       >
-        Skip to content
+        {ui.skip}
       </a>
       <div aria-hidden className="grid-lines">
         <span />
@@ -43,7 +44,7 @@ export default function App() {
         <About />
         <EventFormats />
         <Approach />
-        <Marquee text="Good people. Good energy. Questionable dance moves." />
+        <Marquee text={marquee} />
         <Portfolio />
         <BookingProcess />
         <Contact />

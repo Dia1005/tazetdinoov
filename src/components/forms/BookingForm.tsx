@@ -30,21 +30,27 @@ const contactHint: Record<
   { label: string; placeholder: string; type: string; autoComplete: string }
 > = {
   WhatsApp: {
-    label: 'WhatsApp number',
-    placeholder: '+___ ___ ___ ____',
+    label: 'Номер WhatsApp',
+    placeholder: '+7 ___ ___-__-__',
     type: 'tel',
     autoComplete: 'tel',
   },
-  Phone: {
-    label: 'Phone number',
-    placeholder: '+___ ___ ___ ____',
+  Telegram: {
+    label: 'Ник или номер в Telegram',
+    placeholder: '@username',
+    type: 'text',
+    autoComplete: 'off',
+  },
+  Телефон: {
+    label: 'Номер телефона',
+    placeholder: '+7 ___ ___-__-__',
     type: 'tel',
     autoComplete: 'tel',
   },
-  Email: { label: 'Email', placeholder: 'you@example.com', type: 'email', autoComplete: 'email' },
+  Email: { label: 'Email', placeholder: 'name@mail.ru', type: 'email', autoComplete: 'email' },
   Instagram: {
-    label: 'Instagram handle',
-    placeholder: '@yourhandle',
+    label: 'Ник в Instagram',
+    placeholder: '@вашник',
     type: 'text',
     autoComplete: 'off',
   },
@@ -150,15 +156,15 @@ export function BookingForm() {
             setStatus('idle')
           }}
         >
-          Send another request
+          {contact.again}
         </button>
       </div>
     )
   }
 
   const hint = contactHint[values.contactMethod] ?? {
-    label: 'Your contact',
-    placeholder: 'Pick a method first',
+    label: 'Ваш контакт',
+    placeholder: 'Сначала выберите способ связи',
     type: 'text',
     autoComplete: 'off',
   }
@@ -178,13 +184,13 @@ export function BookingForm() {
       aria-describedby="form-note"
       className="grid gap-x-8 gap-y-7 sm:grid-cols-2"
     >
-      <Field id="name" label="Your name" required error={errors.name} className="sm:col-span-2">
+      <Field id="name" label="Ваше имя" required error={errors.name} className="sm:col-span-2">
         <input
           {...fieldProps('name')}
           type="text"
           autoComplete="name"
           required
-          placeholder="What should I call you?"
+          placeholder="Как к вам обращаться?"
           value={values.name}
           onChange={(e) => set('name', e.target.value)}
         />
@@ -192,7 +198,7 @@ export function BookingForm() {
 
       <fieldset className="sm:col-span-2">
         <legend className="label mb-3 text-ivory/60">
-          How do I reach you? <Req />
+          Как с вами связаться? <Req />
         </legend>
         <div
           className="flex flex-wrap gap-2"
@@ -238,7 +244,7 @@ export function BookingForm() {
         />
       </Field>
 
-      <Field id="eventFormat" label="Event format" required error={errors.eventFormat}>
+      <Field id="eventFormat" label="Формат события" required error={errors.eventFormat}>
         <select
           {...fieldProps('eventFormat')}
           required
@@ -246,7 +252,7 @@ export function BookingForm() {
           onChange={(e) => set('eventFormat', e.target.value as Fields['eventFormat'])}
         >
           <option value="" disabled>
-            Choose one
+            Выберите
           </option>
           {eventFormats.map((f) => (
             <option key={f} value={f}>
@@ -256,7 +262,7 @@ export function BookingForm() {
         </select>
       </Field>
 
-      <Field id="eventDate" label="Event date" required error={errors.eventDate}>
+      <Field id="eventDate" label="Дата события" required error={errors.eventDate}>
         <input
           {...fieldProps('eventDate')}
           type="date"
@@ -269,7 +275,7 @@ export function BookingForm() {
 
       <Field
         id="description"
-        label="Tell me about the event"
+        label="Расскажите о событии"
         required
         error={errors.description}
         className="sm:col-span-2"
@@ -278,29 +284,29 @@ export function BookingForm() {
           {...fieldProps('description')}
           rows={3}
           required
-          placeholder="The vibe, the people, the plot twist…"
+          placeholder="Атмосфера, гости, неожиданный поворот…"
           value={values.description}
           onChange={(e) => set('description', e.target.value)}
           className="field-input resize-y"
         />
       </Field>
 
-      <Field id="guests" label="Approx. guests" error={errors.guests}>
+      <Field id="guests" label="Примерно гостей" error={errors.guests}>
         <input
           {...fieldProps('guests')}
           type="text"
           inputMode="numeric"
-          placeholder="e.g. 60"
+          placeholder="например, 60"
           value={values.guests}
           onChange={(e) => set('guests', e.target.value)}
         />
       </Field>
 
-      <Field id="comments" label="Anything else?" error={errors.comments}>
+      <Field id="comments" label="Что-то ещё?" error={errors.comments}>
         <input
           {...fieldProps('comments')}
           type="text"
-          placeholder="Optional"
+          placeholder="Необязательно"
           value={values.comments}
           onChange={(e) => set('comments', e.target.value)}
         />
@@ -309,7 +315,7 @@ export function BookingForm() {
       {/* Honeypot — hidden from people and assistive tech */}
       <div aria-hidden className="absolute left-[-9999px] h-px w-px overflow-hidden">
         <label>
-          Website
+          Сайт
           <input
             type="text"
             name="website"
@@ -335,7 +341,7 @@ export function BookingForm() {
           aria-busy={status === 'sending'}
           className="btn btn-primary w-full sm:w-auto sm:self-start"
         >
-          <span>{status === 'sending' ? 'Sending…' : contact.submit}</span>
+          <span>{status === 'sending' ? contact.sending : contact.submit}</span>
           {status === 'sending' ? (
             <Loader2 size={16} className="animate-spin" aria-hidden />
           ) : (
@@ -343,7 +349,7 @@ export function BookingForm() {
           )}
         </button>
         <p id="form-note" className="text-[13px] leading-relaxed text-ivory/45">
-          <Req /> Required. Your details are used only to reply to this request.
+          <Req /> {contact.note}
         </p>
       </div>
     </form>
@@ -386,7 +392,7 @@ function Field({
     <div className={className}>
       <label htmlFor={`field-${id}`} className="label block text-ivory/60">
         {label} {required && <Req />}
-        {required && <span className="sr-only">(required)</span>}
+        {required && <span className="sr-only">(обязательно)</span>}
       </label>
       {children}
       <ErrorText id={id} error={error} />

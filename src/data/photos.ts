@@ -40,7 +40,7 @@ export const photos = {
   hero: photo(
     'hero',
     'hero-portrait',
-    'Daniil Tazetdinoov in a pinstripe suit and glasses, leaning against a wooden door',
+    'Даниил Тазетдинов в костюме в полоску и очках у деревянной двери',
     {
       focus: '42% 18%',
     },
@@ -48,7 +48,7 @@ export const photos = {
   about: photo(
     'about',
     'portrait-brick',
-    'Daniil smiling, holding a microphone, in a pinstripe suit with a chain brooch',
+    'Даниил улыбается, в руке микрофон, костюм в полоску с брошью-цепочкой',
     {
       ratio: '4 / 5',
       focus: '50% 22%',
@@ -57,7 +57,7 @@ export const photos = {
   aboutDetail: photo(
     'about-detail',
     'corporate',
-    'Daniil pouring a drink at a party, looking over tinted glasses',
+    'Даниил наливает напиток гостям и смотрит поверх цветных очков',
     {
       ratio: '1 / 1',
       focus: '66% 20%',
@@ -67,7 +67,7 @@ export const photos = {
     weddings: photo(
       'format-weddings',
       'wedding-rain',
-      'Daniil hosting an outdoor wedding ceremony in the rain',
+      'Даниил ведёт выездную свадебную церемонию под дождём',
       {
         focus: '50% 50%',
       },
@@ -75,7 +75,7 @@ export const photos = {
     private: photo(
       'format-private',
       'birthday',
-      'Daniil with a microphone at a birthday party, next to a guest in a superhero costume',
+      'Даниил с микрофоном на дне рождения рядом с гостем в костюме супергероя',
       {
         focus: '42% 40%',
       },
@@ -83,7 +83,7 @@ export const photos = {
     corporate: photo(
       'format-corporate',
       'gazprombank-eef',
-      'Daniil hosting at the Gazprombank stand at the Eastern Economic Forum',
+      'Даниил ведёт программу на стенде Газпромбанка на ВЭФ',
       {
         focus: '36% 55%',
       },
@@ -91,7 +91,7 @@ export const photos = {
     special: photo(
       'format-special',
       'hc-admiral',
-      'Daniil with the HC Admiral mascot at a fan event',
+      'Даниил с талисманом ХК «Адмирал» на мероприятии для болельщиков',
       {
         focus: '55% 38%',
       },
@@ -100,46 +100,41 @@ export const photos = {
   approach: photo(
     'approach',
     'concert-orchestra',
-    'Daniil hosting a concert on stage in front of an orchestra',
+    'Даниил ведёт концерт на сцене перед оркестром',
     {
       focus: '49% 35%',
     },
   ),
   portfolio: [
-    photo(
-      'hanukkah',
-      'hanukkah',
-      'Daniil in a hat and pinstripe suit hosting a Hanukkah celebration',
-      {
-        caption: 'Hanukkah celebration',
-        focus: '55% 35%',
-      },
-    ),
-    photo('gazprombank', 'gazprombank-eef', 'Daniil on stage at the Gazprombank stand', {
-      caption: 'Gazprombank stand · Eastern Economic Forum',
+    photo('hanukkah', 'hanukkah', 'Даниил в шляпе и костюме в полоску ведёт праздник Ханука', {
+      caption: 'Ханука',
+      focus: '55% 35%',
+    }),
+    photo('gazprombank', 'gazprombank-eef', 'Даниил на сцене стенда Газпромбанка', {
+      caption: 'ВЭФ · стенд Газпромбанка',
     }),
     photo(
       'wedding',
       'wedding-rain',
-      'Wedding ceremony in the rain with the couple under umbrellas',
+      'Свадебная церемония под дождём, пара под прозрачными зонтами',
       {
-        caption: 'Wedding in the rain',
+        caption: 'Свадьба под дождём',
       },
     ),
-    photo('concert', 'concert-orchestra', 'Daniil hosting a concert with an orchestra', {
-      caption: 'Concert with orchestra · Natalia Kuchmey school',
+    photo('concert', 'concert-orchestra', 'Даниил ведёт концерт с оркестром', {
+      caption: 'Концерт школы Наталии Кучмей с оркестром',
     }),
-    photo('admiral', 'hc-admiral', 'Daniil with the HC Admiral mascot', {
-      caption: 'HC Admiral fan event',
+    photo('admiral', 'hc-admiral', 'Даниил с талисманом ХК «Адмирал»', {
+      caption: 'Мероприятие для болельщиков ХК «Адмирал»',
     }),
-    photo('birthday', 'birthday', 'Daniil hosting a birthday party', {
-      caption: 'Birthday',
+    photo('birthday', 'birthday', 'Даниил ведёт день рождения', {
+      caption: 'День рождения',
     }),
-    photo('fitness', 'fitness-opening', 'Daniil presenting a prize at a fitness club opening', {
-      caption: 'Fitness club grand opening',
+    photo('fitness', 'fitness-opening', 'Даниил вручает приз на открытии фитнес-клуба', {
+      caption: 'Гранд-открытие фитнес-клуба',
     }),
-    photo('corporate', 'corporate', 'Daniil pouring a drink for guests at a corporate party', {
-      caption: 'Corporate party',
+    photo('corporate', 'corporate', 'Даниил наливает напиток гостям на корпоративе', {
+      caption: 'Корпоратив',
       ratio: '2 / 1',
       focus: '60% 30%',
     }),

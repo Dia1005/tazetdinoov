@@ -34,16 +34,16 @@ const escapeHtml = (s: string) =>
 
 function formatMessage(b: Booking) {
   const rows: [string, string][] = [
-    ['Name', b.name],
-    ['Contact', `${b.contactMethod}: ${b.contact}`],
-    ['Format', b.eventFormat],
-    ['Date', b.eventDate],
-    ['Guests', b.guests],
-    ['About the event', b.description],
-    ['Comments', b.comments],
+    ['Имя', b.name],
+    ['Контакт', `${b.contactMethod}: ${b.contact}`],
+    ['Формат', b.eventFormat],
+    ['Дата', b.eventDate.split('-').reverse().join('.')],
+    ['Гостей', b.guests],
+    ['О событии', b.description],
+    ['Комментарий', b.comments],
   ]
   return (
-    '<b>New event request</b>\n\n' +
+    '<b>Новая заявка с сайта</b>\n\n' +
     rows
       .filter(([, v]) => v)
       .map(([k, v]) => `<b>${k}:</b> ${escapeHtml(v)}`)

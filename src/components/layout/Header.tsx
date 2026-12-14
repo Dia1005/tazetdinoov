@@ -1,10 +1,11 @@
 import { useEffect, useState } from 'react'
-import { nav } from '../../data/siteContent'
+import { nav, ui } from '../../data/siteContent'
 import { useActiveSection } from '../../hooks/useActiveSection'
 import { goToBooking } from '../../lib/events'
 import { Button } from '../ui/Button'
 import { Navigation } from './Navigation'
 import { MobileMenu } from './MobileMenu'
+import { siteConfig } from '../../data/siteConfig'
 
 const ids = nav.map((n) => n.id)
 
@@ -33,13 +34,13 @@ export function Header() {
           <a
             href="#top"
             className="label group flex items-center gap-2 text-[12px] text-ivory"
-            aria-label="Daniil Tazetdinoov — back to top"
-            data-cursor="Home sweet home"
+            aria-label={ui.home}
+            data-cursor={ui.cursor.home}
           >
             <span className="inline-block h-2 w-2 rounded-full bg-lime transition-transform duration-500 group-hover:scale-[2.2]" />
-            Daniil Tazetdinoov
+            {siteConfig.name}
           </a>
-          <nav aria-label="Main" className="hidden md:block">
+          <nav aria-label={ui.mainNav} className="hidden md:block">
             <Navigation
               active={active}
               className="label flex gap-8 text-[11px] text-ivory/75 lg:gap-12"
@@ -51,7 +52,7 @@ export function Header() {
               onClick={() => goToBooking()}
               className="hidden !min-h-11 !px-5 !text-[11px] lg:inline-flex"
             >
-              Let’s make an event
+              {ui.cta}
             </Button>
             <button
               className="label flex h-11 items-center gap-2 rounded-full border border-ivory/25 px-4 text-[11px] md:hidden"
@@ -59,7 +60,7 @@ export function Header() {
               aria-controls="mobile-menu"
               onClick={() => setMenuOpen(true)}
             >
-              Menu
+              {ui.menu}
               <span aria-hidden className="flex flex-col gap-[3px]">
                 <span className="block h-px w-4 bg-current" />
                 <span className="block h-px w-4 bg-current" />

@@ -2,6 +2,7 @@ import { useCallback, useEffect, useRef } from 'react'
 import { ArrowLeft, ArrowRight, X } from 'lucide-react'
 import type { Photo as PhotoData } from '../../data/photos'
 import { Photo } from './Photo'
+import { ui } from '../../data/siteContent'
 
 type Props = {
   items: PhotoData[]
@@ -62,7 +63,7 @@ export function Lightbox({ items, index, onChange }: Props) {
       ref={dialogRef}
       role="dialog"
       aria-modal="true"
-      aria-label={`Photo ${index + 1} of ${count}`}
+      aria-label={`${ui.gallery.photo} ${index + 1} ${ui.gallery.of} ${count}`}
       className="fixed inset-0 z-[70] flex flex-col bg-obsidian/96 backdrop-blur-sm motion-safe:animate-[fadeIn_0.4s_ease]"
       onTouchStart={(e) => (touchX.current = e.touches[0].clientX)}
       onTouchEnd={(e) => {
@@ -81,7 +82,7 @@ export function Lightbox({ items, index, onChange }: Props) {
           ref={closeRef}
           onClick={close}
           className="flex h-11 w-11 items-center justify-center rounded-full border border-ivory/25 transition hover:border-lime hover:text-lime"
-          aria-label="Close gallery"
+          aria-label={ui.gallery.close}
         >
           <X size={18} />
         </button>
@@ -110,21 +111,21 @@ export function Lightbox({ items, index, onChange }: Props) {
             <button
               onClick={(e) => (e.stopPropagation(), go(-1))}
               className="absolute left-3 top-1/2 hidden h-12 w-12 -translate-y-1/2 items-center justify-center rounded-full border border-ivory/25 bg-obsidian/60 transition hover:border-lime hover:text-lime md:flex md:left-8"
-              aria-label="Previous photo"
+              aria-label={ui.gallery.prev}
             >
               <ArrowLeft size={18} />
             </button>
             <button
               onClick={(e) => (e.stopPropagation(), go(1))}
               className="absolute right-3 top-1/2 hidden h-12 w-12 -translate-y-1/2 items-center justify-center rounded-full border border-ivory/25 bg-obsidian/60 transition hover:border-lime hover:text-lime md:flex md:right-8"
-              aria-label="Next photo"
+              aria-label={ui.gallery.next}
             >
               <ArrowRight size={18} />
             </button>
           </>
         )}
       </div>
-      <p className="label pb-5 text-center text-ivory/40 md:hidden">Swipe ← →</p>
+      <p className="label pb-5 text-center text-ivory/40 md:hidden">{ui.gallery.swipe}</p>
     </div>
   )
 }

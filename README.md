@@ -2,7 +2,7 @@
 
 Single-page brand and booking site. The design brief and project rules are in [PROJECT.md](./PROJECT.md).
 
-Stack: React 19, Vite, TypeScript, Tailwind CSS v4, Zod and Lucide. The fonts (Space Grotesk, Inter and Cormorant Garamond) are self-hosted through Fontsource. Animations use CSS plus IntersectionObserver and a small scroll-progress hook, with no animation library.
+The site is in Russian only. Stack: React 19, Vite, TypeScript, Tailwind CSS v4, Zod and Lucide. The fonts (Geologica, Inter and Cormorant Garamond, all with Cyrillic) are self-hosted through Fontsource. Animations use CSS plus IntersectionObserver and a small scroll-progress hook, with no animation library.
 
 ## Run
 
@@ -18,30 +18,23 @@ npm run lint
 
 | What | File |
 | --- | --- |
-| Contacts: Instagram, WhatsApp, email, phone, domain | `src/data/siteConfig.ts` |
-| All texts | `src/data/siteContent.ts` |
+| Contacts: Instagram, WhatsApp, Telegram, email, phone, domain | `src/data/siteConfig.ts` |
+| All texts, including UI microcopy and screen-reader labels | `src/data/siteContent.ts` |
 | Photos | `src/data/photos.ts` + `public/images/` |
 | Colours, fonts, buttons, fields | `src/styles/globals.css` |
 | Motion | `src/styles/animations.css` |
 
-The WhatsApp and Instagram buttons stay hidden until their values are filled in `siteConfig.ts`.
+The WhatsApp, Telegram and Instagram buttons stay hidden while their values are empty in `siteConfig.ts`.
 
 ### Photos
 
-Each slot in `photos.ts` shows an art-directed empty frame until it has a real photo. To add one:
+Originals live in `assets/originals/`. To add or replace a photo:
 
-1. Export the photo at 800, 1400 and 2000 px wide, in both AVIF and WebP. For example: `hero-800.avif`, `hero-800.webp`, `hero-1400.avif` and so on.
-2. Put the files in `public/images/`.
-3. Set `src: 'hero'` on the slot, and set `width` and `height` to the real aspect ratio. Use `focus` (for example `'50% 20%'`) to keep the face in frame.
+1. Put the original file in `assets/originals/` with a descriptive name, for example `wedding-garden.jpg`.
+2. Run `npm run images`. It builds AVIF and WebP files at several widths in `public/images/`, updates `src/data/imageManifest.json` and regenerates the share image `public/og-image.jpg`.
+3. Use the name in `src/data/photos.ts`, for example `photo('id', 'wedding-garden', 'Alt text in Russian', { focus: '50% 30%', caption: '…' })`. Use `focus` to keep the face in frame and `ratio` to crop the frame.
 
-Example with `ffmpeg`:
-
-```bash
-for w in 800 1400 2000; do
-  ffmpeg -i hero.jpg -vf "scale=$w:-2" -c:v libaom-av1 -still-picture 1 -crf 32 public/images/hero-$w.avif
-  ffmpeg -i hero.jpg -vf "scale=$w:-2" -quality 82 public/images/hero-$w.webp
-done
-```
+A slot with an empty `src` shows an art-directed empty frame instead of a photo.
 
 ## Booking form
 

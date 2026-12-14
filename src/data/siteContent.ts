@@ -1,107 +1,157 @@
 /**
- * Site copy. All texts are PROPOSED brand copy from PROJECT.md and
- * must be approved by Daniil before publication.
+ * Тексты сайта. Это предложенные формулировки на основе PROJECT.md —
+ * перед публикацией их должен утвердить Даниил.
  */
 import { photos } from './photos'
 
 export const nav = [
-  { id: 'about', label: 'About' },
-  { id: 'formats', label: 'Formats' },
-  { id: 'portfolio', label: 'Portfolio' },
-  { id: 'contact', label: 'Contact' },
+  { id: 'about', label: 'Обо мне' },
+  { id: 'formats', label: 'Форматы' },
+  { id: 'portfolio', label: 'Портфолио' },
+  { id: 'contact', label: 'Контакты' },
 ] as const
 
 export const hero = {
-  first: 'Daniil',
-  last: 'Tazetdinoov',
-  statement: 'Events are not supposed to be boring.',
-  description:
-    'Event host for people who want something more than the standard celebration formula.',
-  primaryCta: "Let's talk about your event",
-  secondaryCta: 'Get to know me',
-  labels: ['Event host / Human experience', 'Status: ready to celebrate'],
+  first: 'Даниил',
+  last: 'Тазетдинов',
+  statement: 'Праздники не обязаны быть скучными.',
+  description: 'Ведущий для тех, кому мало стандартной формулы праздника.',
+  primaryCta: 'Обсудить ваше событие',
+  secondaryCta: 'Познакомиться',
+  labels: ['Ведущий мероприятий / живые эмоции', 'Статус: готов праздновать'],
+  scroll: 'Листайте — дальше интереснее',
 }
 
 export const about = {
-  heading: ['The human', 'behind the party.'],
+  label: 'Обо мне',
+  heading: ['Человек', 'за микрофоном.'],
   paragraphs: [
-    'An event is not just a schedule, a microphone and a room full of people.',
-    'It’s about energy, people, unexpected moments and an atmosphere that stays with you long after the lights go out.',
-    'I’m Daniil. I host events of different formats and believe every celebration deserves its own personality.',
+    'Мероприятие — это не просто сценарий, микрофон и зал, полный людей.',
+    'Это энергия, люди, неожиданные моменты и атмосфера, которая остаётся с вами, даже когда гаснет свет.',
+    'Я Даниил. Веду мероприятия разных форматов и уверен: у каждого праздника должен быть свой характер.',
   ],
-  highlight: 'Less formality. More personality.',
+  highlight: 'Меньше официоза. Больше личности.',
+  cta: 'Смотреть форматы',
 }
 
 export const formats = {
-  heading: 'What are we celebrating?',
+  label: 'Форматы',
+  heading: ['Что', 'празднуем?'],
+  aside: 'Выберите формат — или придумаем новый.',
   items: [
     {
       id: 'weddings',
-      title: 'Weddings',
-      text: 'A celebration centered around the couple, their people and their story.',
+      title: 'Свадьбы',
+      text: 'Праздник вокруг пары, их близких и их истории.',
       photo: photos.formats.weddings,
     },
     {
       id: 'private',
-      title: 'Private events',
-      text: 'Birthdays, anniversaries and personal celebrations.',
+      title: 'Частные события',
+      text: 'Дни рождения, юбилеи и личные праздники.',
       photo: photos.formats.private,
     },
     {
       id: 'corporate',
-      title: 'Corporate events',
-      text: 'Company celebrations, professional gatherings and corporate occasions.',
+      title: 'Корпоративы',
+      text: 'Праздники компаний, деловые встречи и корпоративные мероприятия.',
       photo: photos.formats.corporate,
     },
     {
       id: 'special',
-      title: 'Special events',
-      text: 'Custom formats and unconventional event concepts.',
+      title: 'Особые события',
+      text: 'Нестандартные форматы и смелые концепции.',
       photo: photos.formats.special,
     },
   ],
-  ctaLead: 'Have something different in mind?',
-  cta: 'Tell me about it',
+  cardAction: 'Оставить заявку на этот формат',
+  ctaLead: 'Задумали что-то другое?',
+  cta: 'Расскажите мне',
 }
 
 export const approach = {
-  heading: 'Not a script. An experience.',
+  label: 'Подход',
+  heading: 'Не сценарий.',
+  headingAccent: 'Впечатление.',
   principles: [
-    { title: 'Personality', text: 'Every event has its own people, atmosphere and character.' },
+    { title: 'Личность', text: 'У каждого события свои люди, атмосфера и характер.' },
+    { title: 'Контакт', text: 'Главное — живая связь между ведущим и гостями.' },
     {
-      title: 'Connection',
-      text: 'The focus is on creating a natural connection between the host and the audience.',
-    },
-    {
-      title: 'Adaptability',
-      text: 'Different formats require different approaches. The event should feel appropriate to its audience and purpose.',
+      title: 'Гибкость',
+      text: 'Разные форматы требуют разного подхода. Событие должно подходить своей аудитории и цели.',
     },
   ],
 }
 
+export const marquee = 'Хорошие люди. Хорошая энергия. Сомнительные танцы.'
+
 export const portfolio = {
-  heading: 'Proof of vibe.',
-  sub: 'The moments speak.',
+  label: 'Портфолио',
+  heading: ['Вайб', 'в кадре.'],
+  sub: 'Моменты говорят сами.',
+  closingLead: 'Ваше событие может стать',
+  closingFrame: 'кадром',
+  cta: 'Обсудить ваше событие',
+  view: 'Смотреть ↗',
 }
 
 export const process = {
-  heading: 'How does this work?',
+  label: 'Как это работает',
+  heading: ['Как это', 'работает?'],
   steps: [
-    { title: 'You reach out', text: 'Tell Daniil about your event.' },
-    { title: 'We discuss the details', text: 'Discuss the format, date and expectations.' },
-    { title: 'We make it happen', text: 'Agree on the details and move forward.' },
+    { title: 'Вы пишете', text: 'Расскажите Даниилу о вашем событии.' },
+    { title: 'Обсуждаем детали', text: 'Формат, дата и ожидания.' },
+    { title: 'Делаем праздник', text: 'Договариваемся о деталях и двигаемся дальше.' },
   ],
-  cta: 'Start a conversation',
+  cta: 'Начать разговор',
 }
 
 export const contact = {
-  heading: ['Your event.', 'My microphone.'],
-  copy: 'Have an event in mind? Tell me a little about it. Let’s see what we can create.',
-  submit: 'Send event request',
-  success: 'Request received. Now the good part begins.',
-  error: 'Something went wrong. Please try again or contact Daniil directly.',
+  label: 'Контакты',
+  heading: ['Ваше событие.', 'Мой микрофон.'],
+  copy: 'Задумали событие? Расскажите о нём немного — посмотрим, что можно создать.',
+  submit: 'Отправить заявку',
+  sending: 'Отправляем…',
+  success: 'Заявка получена. Самое интересное впереди.',
+  again: 'Отправить ещё одну заявку',
+  error: 'Что-то пошло не так. Попробуйте ещё раз или напишите Даниилу напрямую.',
+  note: 'Обязательные поля. Данные используются только для ответа на вашу заявку.',
 }
 
 export const footer = {
-  tagline: 'Event host. Different energy.',
+  tagline: 'Ведущий. Другая энергия.',
+  backToTop: 'Вернуться в начало. Ещё раз?',
+  madeWith: 'Сделано под сомнительные танцы',
+}
+
+/** Микрокопирайт интерфейса и подписи для экранных чтецов. */
+export const ui = {
+  cta: 'Сделаем событие',
+  menu: 'Меню',
+  closeMenu: 'Закрыть меню',
+  menuFooter: 'Меню закрыто — праздник продолжается',
+  mainNav: 'Основная навигация',
+  footerNav: 'Навигация в подвале',
+  home: 'Даниил Тазетдинов — в начало',
+  skip: 'Перейти к содержанию',
+  heroRegion: 'Вступление',
+  newTab: '(откроется в новой вкладке)',
+  tabAway: 'Псст… праздник всё ещё здесь',
+  photoSoon: 'фото скоро будет',
+  gallery: {
+    close: 'Закрыть галерею',
+    prev: 'Предыдущее фото',
+    next: 'Следующее фото',
+    of: 'из',
+    photo: 'Фото',
+    open: 'Открыть фото',
+    swipe: 'Листайте ← →',
+  },
+  cursor: {
+    home: 'Домой',
+    hero: 'Да, это он',
+    about: 'Привет, это я',
+    format: 'Хочу так',
+    photo: 'Ближе',
+  },
 }

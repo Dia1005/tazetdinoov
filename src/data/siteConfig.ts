@@ -5,15 +5,17 @@
  * Never put placeholder or invented values here.
  */
 export const siteConfig = {
-  name: 'Daniil Tazetdinoov',
+  name: 'Даниил Тазетдинов',
   /** Full profile URL, e.g. https://instagram.com/<handle> */
-  instagramUrl: '',
+  instagramUrl: 'https://www.instagram.com/tazetdinoov/',
   /** International format, digits only, e.g. 79991234567 */
-  whatsappNumber: '',
+  whatsappNumber: '79241501227',
+  /** Full Telegram link, e.g. https://t.me/<username> */
+  telegramUrl: 'https://t.me/tazetdinoov',
   email: '',
   phone: '',
   location: '',
-  whatsappMessage: "Hello, Daniil! I'd like to discuss an event.",
+  whatsappMessage: 'Здравствуйте, Даниил! Хочу обсудить мероприятие.',
   /** Production URL (canonical / Open Graph) once the domain is connected. */
   siteUrl: '',
 } as const

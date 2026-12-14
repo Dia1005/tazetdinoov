@@ -49,13 +49,13 @@ export function Approach() {
 
         <div className="wrap relative flex h-full flex-col justify-center py-24 md:py-0">
           <SectionLabel index="03" className="mb-6 text-ivory/60">
-            The experience
+            {approach.label}
           </SectionLabel>
           <h2
             id="approach-title"
             className="display mb-12 max-w-[11ch] text-[clamp(2.5rem,1rem+4.6vw,5.5rem)] md:mb-[6vh]"
           >
-            Not a script. <span className="text-lime">An experience.</span>
+            {approach.heading} <span className="text-lime">{approach.headingAccent}</span>
           </h2>
 
           <ol className="relative flex flex-col gap-10 md:max-w-[58vw] md:gap-[4.5vh]">

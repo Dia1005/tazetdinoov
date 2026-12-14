@@ -17,7 +17,7 @@ export function Button(props: AsLink | AsButton) {
     <>
       <span>{children}</span>
       {arrow && <Icon className="btn-arrow" size={16} strokeWidth={2} aria-hidden />}
-      {external && <span className="sr-only">(opens in a new tab)</span>}
+      {external && <span className="sr-only">(откроется в новой вкладке)</span>}
     </>
   )
   if ('href' in rest && rest.href !== undefined) {

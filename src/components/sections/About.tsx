@@ -1,4 +1,4 @@
-import { about } from '../../data/siteContent'
+import { about, ui } from '../../data/siteContent'
 import { photos } from '../../data/photos'
 import { useInView } from '../../hooks/useInView'
 import { useScrollProgress } from '../../hooks/useScrollProgress'
@@ -19,7 +19,7 @@ export function About() {
     >
       <div ref={viewRef} className={`wrap ${viewClass}`}>
         <div className="flex items-start justify-between">
-          <SectionLabel index="01">About</SectionLabel>
+          <SectionLabel index="01">{about.label}</SectionLabel>
           <span
             aria-hidden
             className="display text-[clamp(4rem,14vw,13rem)] leading-[0.7] text-obsidian/[0.07]"
@@ -37,7 +37,7 @@ export function About() {
 
         <div ref={scroll} className="mt-16 grid gap-12 md:mt-24 md:grid-cols-12 md:gap-8">
           <div className="relative md:col-span-6 md:col-start-1">
-            <div className="img-reveal" data-cursor="Hi, it’s me">
+            <div className="img-reveal" data-cursor={ui.cursor.about}>
               <Photo photo={photos.about} sizes="(min-width: 768px) 45vw, 100vw" />
             </div>
             <div
@@ -75,7 +75,7 @@ export function About() {
                 ))}
               </p>
               <Button href="#formats" variant="ghost">
-                Explore the formats
+                {about.cta}
               </Button>
             </div>
           </div>

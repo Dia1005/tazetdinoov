@@ -44,11 +44,11 @@ const label = Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="640" h
   <style>.d{font:700 76px 'Helvetica Neue',Arial,sans-serif;fill:#F2F0EA;letter-spacing:-3px}
   .l{font:500 20px Arial,sans-serif;fill:#D7FF38;letter-spacing:4px}
   .s{font:italic 34px Georgia,serif;fill:#F2F0EA;opacity:.75}</style>
-  <text x="64" y="110" class="l">EVENT HOST</text>
-  <text x="60" y="380" class="d">DANIIL</text>
-  <text x="60" y="456" class="d">TAZETDINOOV</text>
-  <text x="64" y="530" class="s">Events are not supposed</text>
-  <text x="64" y="572" class="s">to be boring.</text>
+  <text x="64" y="110" class="l">ВЕДУЩИЙ МЕРОПРИЯТИЙ</text>
+  <text x="60" y="380" class="d">ДАНИИЛ</text>
+  <text x="60" y="456" class="d">ТАЗЕТДИНОВ</text>
+  <text x="64" y="530" class="s">Праздники не обязаны</text>
+  <text x="64" y="572" class="s">быть скучными.</text>
 </svg>`)
 await sharp({ create: { width: 1200, height: 630, channels: 3, background: '#101010' } })
   .composite([

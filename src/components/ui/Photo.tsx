@@ -1,4 +1,5 @@
 import type { CSSProperties } from 'react'
+import { ui } from '../../data/siteContent'
 import { imageWidths, type Photo as PhotoData } from '../../data/photos'
 
 type Props = {
@@ -36,7 +37,7 @@ export function Photo({
         className={`${box} overflow-hidden bg-graphite ${className}`}
         style={{ ...ratio, ...style }}
         role="img"
-        aria-label={`${photo.alt} (photo coming soon)`}
+        aria-label={`${photo.alt} (${ui.photoSoon})`}
       >
         <PlaceholderArt id={photo.id} />
       </div>

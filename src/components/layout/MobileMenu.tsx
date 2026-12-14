@@ -4,6 +4,7 @@ import { goToBooking } from '../../lib/events'
 import { Button } from '../ui/Button'
 import { SocialLinks } from '../ui/SocialLinks'
 import { Navigation } from './Navigation'
+import { ui } from '../../data/siteContent'
 
 type Props = { open: boolean; onClose: () => void; active: string }
 
@@ -29,7 +30,7 @@ export function MobileMenu({ open, onClose, active }: Props) {
       ref={ref}
       role="dialog"
       aria-modal="true"
-      aria-label="Menu"
+      aria-label={ui.menu}
       aria-hidden={!open}
       inert={!open}
       className={`fixed inset-0 z-[65] flex flex-col bg-obsidian transition-[clip-path] duration-700 ease-[var(--ease-in-out-quart)] md:hidden ${
@@ -37,16 +38,16 @@ export function MobileMenu({ open, onClose, active }: Props) {
       }`}
     >
       <div className="wrap flex h-[var(--header-h)] items-center justify-between">
-        <span className="label text-[12px]">Menu</span>
+        <span className="label text-[12px]">{ui.menu}</span>
         <button
           onClick={onClose}
           className="flex h-11 w-11 items-center justify-center rounded-full border border-ivory/25"
-          aria-label="Close menu"
+          aria-label={ui.closeMenu}
         >
           <X size={18} />
         </button>
       </div>
-      <nav aria-label="Mobile" className="wrap flex flex-1 flex-col justify-center">
+      <nav aria-label={ui.mainNav} className="wrap flex flex-1 flex-col justify-center">
         <Navigation
           active={active}
           onNavigate={onClose}
@@ -62,10 +63,10 @@ export function MobileMenu({ open, onClose, active }: Props) {
           }}
           className="w-full"
         >
-          Let’s make an event
+          {ui.cta}
         </Button>
         <SocialLinks className="justify-center" />
-        <p className="label text-center text-ivory/35">Menu closed = party resumed</p>
+        <p className="label text-center text-ivory/35">{ui.menuFooter}</p>
       </div>
     </div>
   )

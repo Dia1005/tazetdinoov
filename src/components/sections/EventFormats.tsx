@@ -1,5 +1,5 @@
 import { ArrowUpRight } from 'lucide-react'
-import { formats } from '../../data/siteContent'
+import { formats, ui } from '../../data/siteContent'
 import { useInView } from '../../hooks/useInView'
 import { goToBooking, type EventFormat } from '../../lib/events'
 import { Button } from '../ui/Button'
@@ -8,10 +8,10 @@ import { RevealText } from '../ui/RevealText'
 import { SectionLabel } from '../ui/SectionLabel'
 
 const formatValue: Record<string, EventFormat> = {
-  weddings: 'Wedding',
-  private: 'Private event',
-  corporate: 'Corporate event',
-  special: 'Special event',
+  weddings: 'Свадьба',
+  private: 'Частное событие',
+  corporate: 'Корпоратив',
+  special: 'Особое событие',
 }
 
 export function EventFormats() {
@@ -26,11 +26,11 @@ export function EventFormats() {
         <div className="grid gap-8 md:grid-cols-12 md:items-end">
           <div className="md:col-span-8">
             <SectionLabel index="02" className="mb-8 text-ivory/60">
-              Formats
+              {formats.label}
             </SectionLabel>
             <RevealText
               id="formats-title"
-              lines={['What are we', 'celebrating?']}
+              lines={formats.heading}
               className="display section-heading"
               lineClasses={['', 'md:pl-[8vw]']}
             />
@@ -39,8 +39,7 @@ export function EventFormats() {
             className="fade-up serif text-2xl italic text-ivory/60 md:col-span-3 md:col-start-10 md:text-right"
             style={{ '--i': 3 } as React.CSSProperties}
           >
-            Pick one. Or don’t — <br className="hidden md:block" />
-            plot twists welcome.
+            {formats.aside}
           </p>
         </div>
 
@@ -54,9 +53,9 @@ export function EventFormats() {
               <button
                 type="button"
                 onClick={() => goToBooking(formatValue[item.id])}
-                data-cursor="Book this"
+                data-cursor={ui.cursor.format}
                 className="group relative flex h-full w-full flex-col overflow-hidden border border-ivory/10 bg-graphite/40 text-left transition-colors duration-500 hover:border-lime/60"
-                aria-label={`${item.title}: ${item.text} Request this format.`}
+                aria-label={`${item.title}: ${item.text} ${formats.cardAction}.`}
               >
                 <div className="flex items-start justify-between p-5">
                   <span className="display text-5xl text-ivory/15 transition-colors duration-500 group-hover:text-lime">
@@ -97,7 +96,7 @@ export function EventFormats() {
           <p className="display text-[clamp(1.75rem,1rem+2.5vw,3rem)] tracking-[-0.03em]">
             {formats.ctaLead}
           </p>
-          <Button onClick={() => goToBooking('Something else')}>{formats.cta}</Button>
+          <Button onClick={() => goToBooking('Другое')}>{formats.cta}</Button>
         </div>
       </div>
     </section>

@@ -15,11 +15,11 @@ export function BookingProcess() {
     >
       <div ref={viewRef} className={`wrap ${viewClass}`}>
         <SectionLabel index="05" className="mb-8">
-          The process
+          {process.label}
         </SectionLabel>
         <RevealText
           id="process-title"
-          lines={['How does', 'this work?']}
+          lines={process.heading}
           className="display section-heading"
           lineClasses={['', 'md:pl-[24vw]']}
         />
@@ -47,7 +47,7 @@ export function BookingProcess() {
               >
                 0{i + 1}
               </p>
-              <h3 className="display mt-4 text-[clamp(1.75rem,1.2rem+1.4vw,2.5rem)] tracking-[-0.03em] md:mt-6">
+              <h3 className="display mt-4 text-[clamp(1.75rem,1.2rem+1.4vw,2.5rem)] tracking-[-0.03em] md:mt-6 leading-[0.95]">
                 {s.title}
               </h3>
               <p className="mt-3 max-w-xs text-obsidian/70">{s.text}</p>

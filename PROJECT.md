@@ -9,6 +9,7 @@ Primary objective: Lead Generation / Booking / Personal Brand Presentation
 Design direction: Minimalism × Premium Editorial × Futuristic Technology × Controlled Absurdity
 Target audience: Men and women, 23–35 years old
 Development approach: Creative Development / Interactive Web Experience
+Site language: Russian only (owner decision). All visible copy, labels, form messages, alt text, metadata and accessibility labels are in Russian. The English copy in this document is the creative source; the site uses its Russian adaptation from src/data/siteContent.ts.
 
 ⸻
 
@@ -723,7 +724,9 @@ Do not introduce additional bright colors without a clear design reason.
 
 Recommended font system:
 
-Primary display font: Space Grotesk.
+Primary display font: Geologica (replaces Space Grotesk, which has no Cyrillic glyphs; Geologica keeps the geometric, slightly technical character with full Cyrillic support).
+
+Owner-approved display name on the site: Даниил Тазетдинов (Cyrillic). The Latin handle "tazetdinoov" is used only in social links.
 
 Secondary body font: Inter.
 
@@ -731,7 +734,7 @@ Optional editorial accent: Cormorant Garamond.
 
 Usage:
 
-* Space Grotesk: headlines, navigation, large statements.
+* Geologica: headlines, navigation, large statements.
 * Inter: body copy, forms, UI labels.
 * Cormorant Garamond: occasional expressive editorial moments.
 
@@ -1334,11 +1337,16 @@ The website should feel confident, not desperate for attention.
 
 20. PLACEHOLDER AND MISSING INFORMATION POLICY
 
+Provided by the owner:
+
+* WhatsApp: +7 924 150-12-27.
+* Instagram: https://www.instagram.com/tazetdinoov/
+* Telegram: https://t.me/tazetdinoov
+* Confirmed event context for portfolio photos (Hanukkah, EEF / Gazprombank stand, Natalia Kuchmey school concert with orchestra, wedding in the rain, fitness club opening, birthday, HC Admiral fan event, corporate party).
+
 The following information has not been provided:
 
-* Actual telephone number.
-* Instagram URL.
-* WhatsApp number.
+* Actual telephone number for calls (WhatsApp number is not assumed to be a call line).
 * Email address.
 * Event service geography.
 * Exact event formats.

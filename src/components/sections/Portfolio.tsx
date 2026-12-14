@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { portfolio } from '../../data/siteContent'
+import { portfolio, ui } from '../../data/siteContent'
 import { photos } from '../../data/photos'
 import { useInView } from '../../hooks/useInView'
 import { goToBooking } from '../../lib/events'
@@ -38,11 +38,11 @@ export function Portfolio() {
         <div className="mb-16 flex flex-col gap-6 md:mb-28 md:flex-row md:items-end md:justify-between">
           <div>
             <SectionLabel index="04" className="mb-8 text-ivory/60">
-              Portfolio
+              {portfolio.label}
             </SectionLabel>
             <RevealText
               id="portfolio-title"
-              lines={['Proof', 'of vibe.']}
+              lines={portfolio.heading}
               className="display section-heading"
               lineClasses={['', 'pl-[12vw]']}
             />
@@ -73,12 +73,12 @@ export function Portfolio() {
 
         <div className="mt-20 flex flex-col items-start gap-6 md:mt-32 md:flex-row md:items-center md:justify-between">
           <p className="display text-[clamp(1.75rem,1rem+2.5vw,3rem)] tracking-[-0.03em]">
-            Your event could be{' '}
+            {portfolio.closingLead}{' '}
             <span className="serif normal-case italic tracking-normal text-lime">
-              frame {String(items.length + 1).padStart(2, '0')}.
+              {portfolio.closingFrame} {String(items.length + 1).padStart(2, '0')}.
             </span>
           </p>
-          <Button onClick={() => goToBooking()}>Let’s talk about your event</Button>
+          <Button onClick={() => goToBooking()}>{portfolio.cta}</Button>
         </div>
       </div>
       <Lightbox items={items} index={open} onChange={setOpen} />
@@ -103,8 +103,8 @@ function PortfolioItem({
       ref={itemRef}
       type="button"
       onClick={onOpen}
-      data-cursor="Look closer"
-      aria-label={`Open photo ${index + 1} of ${photos.portfolio.length}${caption ? `: ${caption}` : ''}`}
+      data-cursor={ui.cursor.photo}
+      aria-label={`${ui.gallery.open} ${index + 1} ${ui.gallery.of} ${photos.portfolio.length}${caption ? `: ${caption}` : ''}`}
       className={`group block w-full text-left ${itemClass}`}
     >
       <div className="img-reveal overflow-hidden">
@@ -118,7 +118,7 @@ function PortfolioItem({
           {caption && <span>{caption}</span>}
         </span>
         <span className="hidden shrink-0 opacity-0 transition-opacity group-hover:opacity-100 md:inline">
-          View ↗
+          {portfolio.view}
         </span>
       </span>
     </button>

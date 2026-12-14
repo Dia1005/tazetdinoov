@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { hero } from '../../data/siteContent'
+import { hero, ui } from '../../data/siteContent'
 import { photos } from '../../data/photos'
 import { useScrollProgress } from '../../hooks/useScrollProgress'
 import { goToBooking } from '../../lib/events'
@@ -20,7 +20,7 @@ export function Hero() {
     <section
       id="top"
       ref={ref}
-      aria-label="Introduction"
+      aria-label={ui.heroRegion}
       className={`relative isolate flex min-h-[100svh] flex-col overflow-hidden pt-[var(--header-h)] ${ready ? 'is-in' : ''}`}
     >
       {/* Portrait + halo: drift apart on scroll, like the reference */}
@@ -42,7 +42,7 @@ export function Hero() {
         >
           <div
             className="pointer-events-auto absolute inset-0 origin-bottom"
-            data-cursor="Yes, that’s him"
+            data-cursor={ui.cursor.hero}
             style={{ scale: 'calc(1 + var(--p, 0) * 0.12)' }}
           >
             <Photo photo={photos.hero} fill priority sizes="(min-width: 768px) 40vw, 92vw" />

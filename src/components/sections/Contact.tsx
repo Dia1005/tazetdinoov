@@ -17,12 +17,12 @@ export function Contact() {
       <div ref={viewRef} className={`wrap grid gap-16 md:grid-cols-12 md:gap-8 ${viewClass}`}>
         <div className="md:col-span-5">
           <SectionLabel index="06" className="mb-8 text-ivory/60">
-            Contact
+            {contact.label}
           </SectionLabel>
           <RevealText
             id="contact-title"
             lines={contact.heading}
-            className="display text-[clamp(2.75rem,1rem+5vw,6rem)]"
+            className="display text-[clamp(2.5rem,1rem+4vw,5rem)]"
             lineClasses={['', 'text-lime']}
           />
           <p
@@ -31,19 +31,24 @@ export function Contact() {
           >
             {contact.copy}
           </p>
-          {(whatsappHref || siteConfig.instagramUrl) && (
+          {(whatsappHref || siteConfig.telegramUrl || siteConfig.instagramUrl) && (
             <div
-              className="on-dark fade-up mt-10 flex flex-col gap-3 sm:flex-row md:flex-col lg:flex-row"
+              className="on-dark fade-up mt-10 flex flex-col flex-wrap gap-3 sm:flex-row"
               style={{ '--i': 4 } as React.CSSProperties}
             >
               {whatsappHref && (
                 <Button href={whatsappHref} target="_blank" variant="ghost">
-                  Contact on WhatsApp
+                  Написать в WhatsApp
+                </Button>
+              )}
+              {siteConfig.telegramUrl && (
+                <Button href={siteConfig.telegramUrl} target="_blank" variant="ghost">
+                  Написать в Telegram
                 </Button>
               )}
               {siteConfig.instagramUrl && (
                 <Button href={siteConfig.instagramUrl} target="_blank" variant="ghost">
-                  Follow on Instagram
+                  Instagram
                 </Button>
               )}
             </div>

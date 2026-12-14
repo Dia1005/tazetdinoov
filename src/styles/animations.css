@@ -46,9 +46,8 @@
 /* Line/word reveal: children slide up from a clipped line */
 .reveal-line {
   display: block;
-  overflow: hidden;
-  padding-bottom: 0.06em;
-  margin-bottom: -0.06em;
+  /* Mask only below the line: keeps Cyrillic diacritics (Й, Ё) and wide words intact */
+  clip-path: inset(-0.5em -100vw -0.08em -100vw);
 }
 .reveal-line > span {
   display: block;
