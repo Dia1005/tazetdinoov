@@ -32,11 +32,9 @@ export default function App() {
         {ui.skip}
       </a>
       <div aria-hidden className="grid-lines">
-        <span />
-        <span />
-        <span />
-        <span />
-        <span />
+        {[0, 1, 2, 3, 4].map((n) => (
+          <span key={n} style={{ '--n': n } as React.CSSProperties} />
+        ))}
       </div>
       <Header />
       <main id="main">
