@@ -36,20 +36,15 @@ Originals live in `assets/originals/`. To add or replace a photo:
 
 A slot with an empty `src` shows an art-directed empty frame instead of a photo.
 
-## Booking form
+## Contact
 
-`POST /api/booking` is handled by `server/booking.ts`. The same handler runs in three places: as a Vercel function (`api/booking.ts`), on the Vite dev server and in `vite preview`.
+There is no booking form: by the owner's decision, visitors write to Daniil directly. The contact section links to WhatsApp, Telegram and Instagram, using the values in `src/data/siteConfig.ts`. Clicking a format card scrolls to the contacts and prefills the WhatsApp message with that format, for example "Здравствуйте, Даниил! Хочу обсудить свадьбу."
 
-- Validation uses the same Zod schema on the client and the server (`src/lib/bookingSchema.ts`).
-- Spam protection: a honeypot field, a minimum time to fill the form and a per-IP rate limit (5 requests per 10 minutes, kept in memory and best-effort on serverless).
-- Requests are delivered to Telegram, a JSON webhook, or both. See `.env.example`. Put the secrets in the hosting provider's environment variables, never in a `VITE_` variable.
-- **If no delivery channel is configured, the form shows the error state.** It never shows a fake success.
+The site is fully static: no server, no environment variables, no personal data collected.
 
-## Deploy (Vercel)
+## Deploy
 
-1. Import the repository. Vercel detects Vite.
-2. Add `TELEGRAM_BOT_TOKEN` and `TELEGRAM_CHAT_ID`, or `BOOKING_WEBHOOK_URL`, under Project → Settings → Environment Variables.
-3. After connecting a domain, set `siteConfig.siteUrl` and add `canonical`, `og:url` and `og:image` in `index.html`, plus a `sitemap.xml`.
+Any static host works (Vercel, Netlify, GitHub Pages, your own nginx): `npm run build` and publish `dist/`. After connecting a domain, set `siteConfig.siteUrl` and add `canonical`, `og:url` and an absolute `og:image` in `index.html`, plus a `sitemap.xml`.
 
 ## Easter eggs
 
@@ -59,10 +54,6 @@ A slot with an empty `src` shows an art-directed empty frame instead of a photo.
 
 ## Before launch
 
-- [ ] Real photos in every slot
-- [ ] Real contacts in `siteConfig.ts`
 - [ ] All texts approved by Daniil (they are proposed copy from PROJECT.md)
 - [ ] Event formats confirmed
-- [ ] Form delivery channel configured and tested on the live domain
-- [ ] Privacy notice or consent checked against the law where Daniil works, plus a `/privacy` page if needed
 - [ ] Domain, canonical URL, Open Graph image, sitemap

@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { portfolio, ui } from '../../data/siteContent'
 import { photos } from '../../data/photos'
 import { useInView } from '../../hooks/useInView'
-import { goToBooking } from '../../lib/events'
+import { goToContact } from '../../lib/events'
 import { Button } from '../ui/Button'
 import { Lightbox } from '../ui/Lightbox'
 import { Photo } from '../ui/Photo'
@@ -78,7 +78,7 @@ export function Portfolio() {
               {portfolio.closingFrame} {String(items.length + 1).padStart(2, '0')}.
             </span>
           </p>
-          <Button onClick={() => goToBooking()}>{portfolio.cta}</Button>
+          <Button onClick={() => goToContact()}>{portfolio.cta}</Button>
         </div>
       </div>
       <Lightbox items={items} index={open} onChange={setOpen} />

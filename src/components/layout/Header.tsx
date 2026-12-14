@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { nav, ui } from '../../data/siteContent'
 import { useActiveSection } from '../../hooks/useActiveSection'
-import { goToBooking } from '../../lib/events'
+import { goToContact } from '../../lib/events'
 import { Button } from '../ui/Button'
 import { Navigation } from './Navigation'
 import { MobileMenu } from './MobileMenu'
@@ -49,7 +49,7 @@ export function Header() {
           </nav>
           <div className="flex items-center gap-3">
             <Button
-              onClick={() => goToBooking()}
+              onClick={() => goToContact()}
               className="hidden !min-h-11 !px-5 !text-[11px] lg:inline-flex"
             >
               {ui.cta}

@@ -1,6 +1,6 @@
 import { process } from '../../data/siteContent'
 import { useInView } from '../../hooks/useInView'
-import { goToBooking } from '../../lib/events'
+import { goToContact } from '../../lib/events'
 import { Button } from '../ui/Button'
 import { RevealText } from '../ui/RevealText'
 import { SectionLabel } from '../ui/SectionLabel'
@@ -57,7 +57,7 @@ export function BookingProcess() {
 
         <div className="fade-up mt-16 md:mt-24" style={{ '--i': 6 } as React.CSSProperties}>
           <Button
-            onClick={() => goToBooking()}
+            onClick={() => goToContact()}
             className="!bg-obsidian !text-ivory before:!bg-lime hover:!text-obsidian"
           >
             {process.cta}

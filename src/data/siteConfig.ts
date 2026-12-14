@@ -20,6 +20,19 @@ export const siteConfig = {
   siteUrl: '',
 } as const
 
-export const whatsappHref = siteConfig.whatsappNumber
-  ? `https://wa.me/${siteConfig.whatsappNumber}?text=${encodeURIComponent(siteConfig.whatsappMessage)}`
-  : ''
+/** WhatsApp link with a prefilled message; empty while the number is not configured. */
+export const whatsappLink = (message: string = siteConfig.whatsappMessage) =>
+  siteConfig.whatsappNumber
+    ? `https://wa.me/${siteConfig.whatsappNumber}?text=${encodeURIComponent(message)}`
+    : ''
+
+export const whatsappHref = whatsappLink()
+
+/** Display forms of the handles, derived from the configured links. */
+export const handleFrom = (url: string) =>
+  url ? '@' + url.replace(/\/+$/, '').split('/').pop()!.split('?')[0] : ''
+
+export const whatsappDisplay = siteConfig.whatsappNumber.replace(
+  /^(\d)(\d{3})(\d{3})(\d{2})(\d{2})$/,
+  '+$1 $2 $3-$4-$5',
+)

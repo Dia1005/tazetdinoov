@@ -1,6 +1,6 @@
 import { useEffect, useRef } from 'react'
 import { X } from 'lucide-react'
-import { goToBooking } from '../../lib/events'
+import { goToContact } from '../../lib/events'
 import { Button } from '../ui/Button'
 import { SocialLinks } from '../ui/SocialLinks'
 import { Navigation } from './Navigation'
@@ -59,7 +59,7 @@ export function MobileMenu({ open, onClose, active }: Props) {
         <Button
           onClick={() => {
             onClose()
-            goToBooking()
+            goToContact()
           }}
           className="w-full"
         >

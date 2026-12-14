@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 import { hero, ui } from '../../data/siteContent'
 import { photos } from '../../data/photos'
 import { useScrollProgress } from '../../hooks/useScrollProgress'
-import { goToBooking } from '../../lib/events'
+import { goToContact } from '../../lib/events'
 import { Button } from '../ui/Button'
 import { Photo } from '../ui/Photo'
 import { RevealText } from '../ui/RevealText'
@@ -92,7 +92,7 @@ export function Hero() {
           >
             <p className="max-w-md text-ivory/70">{hero.description}</p>
             <div className="on-dark flex flex-col gap-3 sm:flex-row">
-              <Button onClick={() => goToBooking()}>{hero.primaryCta}</Button>
+              <Button onClick={() => goToContact()}>{hero.primaryCta}</Button>
               <Button href="#about" variant="ghost" arrow={false}>
                 {hero.secondaryCta}
               </Button>

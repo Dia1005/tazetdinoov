@@ -1,7 +1,7 @@
 import { ArrowUpRight } from 'lucide-react'
 import { formats, ui } from '../../data/siteContent'
 import { useInView } from '../../hooks/useInView'
-import { goToBooking, type EventFormat } from '../../lib/events'
+import { goToContact, type EventFormat } from '../../lib/events'
 import { Button } from '../ui/Button'
 import { Photo } from '../ui/Photo'
 import { RevealText } from '../ui/RevealText'
@@ -52,7 +52,7 @@ export function EventFormats() {
             >
               <button
                 type="button"
-                onClick={() => goToBooking(formatValue[item.id])}
+                onClick={() => goToContact(formatValue[item.id])}
                 data-cursor={ui.cursor.format}
                 className="group relative flex h-full w-full flex-col overflow-hidden border border-ivory/10 bg-graphite/40 text-left transition-colors duration-500 hover:border-lime/60"
                 aria-label={`${item.title}: ${item.text} ${formats.cardAction}.`}
@@ -96,7 +96,7 @@ export function EventFormats() {
           <p className="display text-[clamp(1.75rem,1rem+2.5vw,3rem)] tracking-[-0.03em]">
             {formats.ctaLead}
           </p>
-          <Button onClick={() => goToBooking('Другое')}>{formats.cta}</Button>
+          <Button onClick={() => goToContact('Другое')}>{formats.cta}</Button>
         </div>
       </div>
     </section>

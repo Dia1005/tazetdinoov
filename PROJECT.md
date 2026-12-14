@@ -498,6 +498,8 @@ START A CONVERSATION
 
 4.7. BOOKING / CONTACT SECTION
 
+OWNER DECISION (overrides the form requirements below): no booking form. Visitors write to Daniil directly via WhatsApp, Telegram or Instagram. The contact section presents these channels as the primary conversion point; choosing a format card prefills the WhatsApp message with that format. The site collects no personal data and has no backend. The form specification below is kept for reference only.
+
 Purpose: Convert interested visitors into leads.
 
 This is the primary conversion point.
