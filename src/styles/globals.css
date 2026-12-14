@@ -77,8 +77,8 @@
     font-synthesis: style;
     letter-spacing: -0.04em;
     line-height: 0.95;
-    /* Lowercase, like the client's «ханука 2026» artwork */
-    text-transform: lowercase;
+    /* Natural capitalisation everywhere (client request): text as written */
+    text-transform: none;
   }
   .serif {
     font-family: var(--font-serif);
@@ -87,11 +87,11 @@
   }
   .label {
     font-family: var(--font-display);
-    font-size: 11px;
+    font-size: 12px;
     font-weight: 500;
-    letter-spacing: 0.14em;
+    letter-spacing: 0.02em;
     line-height: 1.4;
-    text-transform: uppercase;
+    text-transform: none;
   }
   .section-heading {
     font-size: clamp(1.75rem, 0.9rem + 4.8vw, 4.8rem);
@@ -107,10 +107,10 @@
     min-height: 52px;
     padding: 0 1.6rem;
     font-family: var(--font-display);
-    font-size: 13px;
+    font-size: 14px;
     font-weight: 600;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
+    letter-spacing: 0.01em;
+    text-transform: none;
     border-radius: 999px;
     overflow: hidden;
     isolation: isolate;

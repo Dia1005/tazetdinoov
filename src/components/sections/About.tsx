@@ -30,7 +30,7 @@ export function About() {
 
         <RevealText
           lines={about.heading}
-          className="display section-heading -mt-6 md:-mt-20"
+          className="display section-heading mt-2 md:-mt-12"
           lineClasses={['', 'md:pl-[16vw]']}
           id="about-title"
         />
