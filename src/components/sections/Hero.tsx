@@ -25,19 +25,11 @@ export function Hero() {
       aria-label={ui.heroRegion}
       className={`relative isolate flex min-h-[100svh] flex-col overflow-hidden pt-[var(--header-h)] ${lit ? 'is-in' : ''}`}
     >
-      {/* Portrait + halo: drift apart on scroll, like the reference */}
+      {/* Portrait: full screen height, flush to the right edge on tablet/desktop */}
       <div
-        className="pointer-events-none absolute inset-x-0 top-0 -z-10 mx-auto h-[82svh] w-full md:left-auto md:right-[6vw] md:top-[12vh] md:h-[80vh] md:w-[min(40vw,620px)]"
+        className="pointer-events-none absolute inset-x-0 top-0 -z-10 mx-auto h-[82svh] w-full md:left-auto md:right-0 md:h-full md:w-[58%]"
         style={{ transform: 'translate3d(0, calc(var(--p, 0) * 18vh), 0)' }}
       >
-        <div
-          aria-hidden
-          className="halo hidden md:block left-[-14%] top-[4%] w-[78%] opacity-0 transition-[opacity,scale] delay-[600ms] duration-[1600ms] ease-[var(--ease-out-expo)] [scale:0.7] [.is-in_&]:opacity-100 [.is-in_&]:[scale:1]"
-          style={{
-            translate: 'calc(var(--p, 0) * -40%) calc(var(--p, 0) * -20%)',
-            rotate: 'calc(var(--p, 0) * -40deg)',
-          }}
-        />
         <div
           className="img-reveal absolute inset-0"
           style={{ '--d': '150ms' } as React.CSSProperties}
@@ -51,12 +43,12 @@ export function Hero() {
               photo={photos.hero}
               fill
               priority
-              sizes="(min-width: 768px) 40vw, 100vw"
+              sizes="(min-width: 768px) 58vw, 100vw"
               imgClassName="origin-[45%_22%] scale-[1.14] md:scale-100"
             />
-            <div className="absolute inset-x-0 top-0 h-36 bg-gradient-to-b from-obsidian/80 to-transparent md:hidden" />
+            <div className="absolute inset-x-0 top-0 h-36 bg-gradient-to-b from-obsidian/80 to-transparent" />
             <div className="absolute inset-0 bg-gradient-to-t from-obsidian via-transparent to-transparent md:via-obsidian/0" />
-            <div className="absolute inset-y-0 left-0 hidden w-1/3 bg-gradient-to-r from-obsidian/90 to-transparent md:block" />
+            <div className="absolute inset-y-0 left-0 hidden w-1/2 bg-gradient-to-r from-obsidian via-obsidian/60 to-transparent md:block" />
           </div>
         </div>
       </div>
@@ -100,7 +92,7 @@ export function Hero() {
             style={{ '--d': '1050ms' } as React.CSSProperties}
           >
             <p className="max-w-md text-ivory/70">{hero.description}</p>
-            <div className="on-dark flex flex-col gap-3 sm:flex-row">
+            <div className="on-dark flex flex-col gap-3 sm:flex-row sm:flex-wrap">
               <Button onClick={() => goToContact()}>{hero.primaryCta}</Button>
               <Button href="#about" variant="ghost" arrow={false}>
                 {hero.secondaryCta}
