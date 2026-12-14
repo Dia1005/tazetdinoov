@@ -8,7 +8,7 @@ import { SectionLabel } from '../ui/SectionLabel'
 
 /**
  * Pinned scrollytelling (desktop): as you scroll, each principle is typed out
- * letter by letter while the portrait and halo drift across the frame —
+ * letter by letter while the portrait drifts across the frame —
  * the motion idea from the reference video. On mobile it becomes a simple stack.
  */
 export function Approach() {
@@ -33,14 +33,6 @@ export function Approach() {
           style={{ translate: 'calc((0.5 - var(--p, 0)) * 14vw) calc(var(--p, 0) * -6vh)' }}
           aria-hidden
         >
-          <div
-            className="halo left-[-22%] top-[2%] w-[86%]"
-            style={{
-              translate: 'calc(var(--p, 0) * 30%) 0',
-              rotate: 'calc(var(--p, 0) * 90deg)',
-              opacity: 'calc(1 - var(--p, 0) * 0.6)',
-            }}
-          />
           <div className="absolute inset-0" style={{ scale: 'calc(1.08 - var(--p, 0) * 0.08)' }}>
             <Photo photo={photos.approach} fill sizes="34vw" />
             <div className="absolute inset-0 bg-gradient-to-r from-obsidian/70 via-transparent to-transparent" />

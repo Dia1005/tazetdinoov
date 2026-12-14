@@ -262,19 +262,6 @@
   animation: grain 1.2s steps(4) infinite;
 }
 
-/* The halo ring from the reference — ivory with a red glow */
-.halo {
-  position: absolute;
-  aspect-ratio: 1;
-  border-radius: 50%;
-  border: clamp(6px, 0.9vw, 14px) solid var(--color-ivory);
-  box-shadow:
-    0 0 24px rgb(242 240 234 / 0.45),
-    0 0 80px rgb(227 38 44 / 0.18),
-    inset 0 0 24px rgb(242 240 234 / 0.35),
-    inset 0 0 80px rgb(227 38 44 / 0.12);
-}
-
 .light {
   --curtain: var(--color-ivory);
   background: var(--color-ivory);
