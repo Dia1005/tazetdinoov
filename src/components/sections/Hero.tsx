@@ -29,7 +29,7 @@ export function Hero() {
       >
         <div
           aria-hidden
-          className="halo hidden md:block left-[-14%] top-[4%] w-[78%] opacity-0 transition-[opacity,scale] delay-[1500ms] duration-[1600ms] ease-[var(--ease-out-expo)] [scale:0.7] [.is-in_&]:opacity-100 [.is-in_&]:[scale:1]"
+          className="halo hidden md:block left-[-14%] top-[4%] w-[78%] opacity-0 transition-[opacity,scale] delay-[2900ms] duration-[1600ms] ease-[var(--ease-out-expo)] [scale:0.7] [.is-in_&]:opacity-100 [.is-in_&]:[scale:1]"
           style={{
             translate: 'calc(var(--p, 0) * -40%) calc(var(--p, 0) * -20%)',
             rotate: 'calc(var(--p, 0) * -40deg)',
@@ -59,7 +59,7 @@ export function Hero() {
       {/* Editorial labels */}
       <div
         className="wrap fade-up mt-6 hidden justify-between md:flex"
-        style={{ '--d': '2000ms' } as React.CSSProperties}
+        style={{ '--d': '3450ms' } as React.CSSProperties}
       >
         <p className="label text-ivory/55">{hero.labels[0]}</p>
         <p className="label flex items-center gap-2 text-ivory/55">
@@ -72,27 +72,27 @@ export function Hero() {
         <h1 className="display mix-blend-difference text-[clamp(3rem,12.4vw,11rem)] text-ivory">
           <span className="sr-only">{`${hero.first} ${hero.last}`}</span>
           <span aria-hidden className="block" style={{ translate: 'calc(var(--p, 0) * -12vw) 0' }}>
-            <Letters text={hero.first} delay={1250} />
+            <Letters text={hero.first} delay={2700} />
           </span>
           <span
             aria-hidden
             className="block md:-mt-[0.02em]"
             style={{ translate: 'calc(var(--p, 0) * 8vw) 0' }}
           >
-            <Letters text={hero.last} delay={1450} />
+            <Letters text={hero.last} delay={2900} />
           </span>
         </h1>
 
         <div className="mt-8 grid grid-cols-1 items-end gap-8 md:mt-10 md:grid-cols-12">
           <p
             className="serif fade-up text-balance text-[clamp(1.75rem,1rem+2.4vw,3rem)] italic leading-[1.02] md:col-span-5"
-            style={{ '--d': '1750ms' } as React.CSSProperties}
+            style={{ '--d': '3200ms' } as React.CSSProperties}
           >
             {hero.statement}
           </p>
           <div
             className="fade-up flex flex-col gap-6 md:col-span-6 md:col-start-7"
-            style={{ '--d': '1900ms' } as React.CSSProperties}
+            style={{ '--d': '3350ms' } as React.CSSProperties}
           >
             <p className="max-w-md text-ivory/70">{hero.description}</p>
             <div className="on-dark flex flex-col gap-3 sm:flex-row">
@@ -106,7 +106,7 @@ export function Hero() {
 
         <div
           className="fade-up mt-10 hidden md:block"
-          style={{ '--d': '2300ms' } as React.CSSProperties}
+          style={{ '--d': '3750ms' } as React.CSSProperties}
         >
           <ScrollIndicator />
         </div>
