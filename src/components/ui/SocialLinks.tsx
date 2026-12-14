@@ -1,0 +1,34 @@
+import { ArrowUpRight } from 'lucide-react'
+import { siteConfig, whatsappHref } from '../../data/siteConfig'
+
+/** Renders only the channels that are configured in siteConfig. */
+export function SocialLinks({ className = '' }: { className?: string }) {
+  const links = [
+    siteConfig.instagramUrl && {
+      href: siteConfig.instagramUrl,
+      label: 'Instagram',
+      aria: 'Follow on Instagram',
+    },
+    whatsappHref && { href: whatsappHref, label: 'WhatsApp', aria: 'Contact on WhatsApp' },
+  ].filter(Boolean) as { href: string; label: string; aria: string }[]
+
+  if (!links.length) return null
+  return (
+    <ul className={`label flex flex-wrap gap-6 ${className}`}>
+      {links.map((l) => (
+        <li key={l.label}>
+          <a
+            href={l.href}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={`${l.aria} (opens in a new tab)`}
+            className="inline-flex min-h-11 items-center gap-1 hover:text-lime"
+          >
+            {l.label}
+            <ArrowUpRight size={14} aria-hidden />
+          </a>
+        </li>
+      ))}
+    </ul>
+  )
+}
