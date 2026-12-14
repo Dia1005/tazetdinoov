@@ -276,6 +276,7 @@
 }
 
 .light {
+  --curtain: var(--color-ivory);
   background: var(--color-ivory);
   color: var(--color-obsidian);
 }

@@ -76,14 +76,26 @@
 }
 
 /* Image curtain reveal */
-.img-reveal {
-  clip-path: inset(100% 0 0 0);
-  transition: clip-path 1.3s var(--ease-in-out-quart);
+/* A curtain in the section's colour slides off the photo, bottom to top.
+   The photo itself is never clipped, so Safari's lazy loading always fetches it
+   (Safari skips lazy images hidden by clip-path). */
+.img-reveal:not(.absolute) {
+  position: relative;
+}
+.img-reveal::after {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  z-index: 1;
+  pointer-events: none;
+  background: var(--curtain, var(--color-obsidian));
+  transform-origin: top;
+  transition: transform 1.3s var(--ease-in-out-quart);
   transition-delay: var(--d, 0ms);
 }
-.is-in.img-reveal,
-.is-in .img-reveal {
-  clip-path: inset(0 0 0 0);
+.is-in.img-reveal::after,
+.is-in .img-reveal::after {
+  transform: scaleY(0);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -103,8 +115,8 @@
     transform: none;
     opacity: 1;
   }
-  .img-reveal {
-    clip-path: none;
+  .img-reveal::after {
+    display: none;
   }
   .grain {
     animation: none;
