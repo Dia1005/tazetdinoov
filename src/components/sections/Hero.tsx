@@ -47,6 +47,7 @@ export function Hero() {
           >
             <Photo photo={photos.hero} fill priority sizes="(min-width: 768px) 40vw, 92vw" />
             <div className="absolute inset-0 bg-gradient-to-t from-obsidian via-transparent to-transparent md:via-obsidian/0" />
+            <div className="absolute inset-y-0 left-0 hidden w-1/3 bg-gradient-to-r from-obsidian/90 to-transparent md:block" />
           </div>
         </div>
       </div>

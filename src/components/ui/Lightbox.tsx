@@ -75,6 +75,7 @@ export function Lightbox({ items, index, onChange }: Props) {
       <div className="wrap flex h-[var(--header-h)] shrink-0 items-center justify-between">
         <p className="label text-ivory/60" aria-live="polite">
           {String(index + 1).padStart(2, '0')} / {String(count).padStart(2, '0')}
+          {photo.caption && <span className="ml-4 text-ivory">{photo.caption}</span>}
         </p>
         <button
           ref={closeRef}

@@ -15,11 +15,14 @@ const layout = [
   'md:col-span-4 md:col-start-9 md:mt-40',
   'md:col-span-4 md:col-start-2 md:-mt-24',
   'md:col-span-6 md:col-start-7 md:mt-24',
-  'md:col-span-3 md:col-start-1 md:mt-8',
-  'md:col-span-4 md:col-start-5 md:-mt-16',
+  'md:col-span-3 md:col-start-1 md:mt-16',
+  'md:col-span-4 md:col-start-5 md:mt-40',
+  'md:col-span-3 md:col-start-10 md:mt-8',
   'md:col-span-12 md:mt-16',
 ]
-const sizes = ['58vw', '34vw', '34vw', '50vw', '25vw', '34vw', '100vw']
+const sizes = ['58vw', '34vw', '34vw', '50vw', '25vw', '34vw', '25vw', '100vw']
+/** Full-width on mobile: the lead frame and the closing panorama. */
+const isWide = (i: number, total: number) => i === 0 || i === total - 1
 
 export function Portfolio() {
   const { ref: viewRef, className: viewClass } = useInView<HTMLDivElement>({
@@ -56,12 +59,12 @@ export function Portfolio() {
           {items.map((photo, i) => (
             <li
               key={photo.id}
-              className={`${i === 0 || i === 6 ? 'col-span-2' : ''} ${layout[i] ?? 'md:col-span-4'}`}
+              className={`${isWide(i, items.length) ? 'col-span-2' : ''} ${layout[i] ?? 'md:col-span-4'}`}
             >
-              <PortfolioItem index={i} onOpen={() => setOpen(i)}>
+              <PortfolioItem index={i} caption={photo.caption} onOpen={() => setOpen(i)}>
                 <Photo
                   photo={photo}
-                  sizes={`(min-width: 768px) ${sizes[i] ?? '34vw'}, ${i === 0 || i === 6 ? '100vw' : '50vw'}`}
+                  sizes={`(min-width: 768px) ${sizes[i] ?? '34vw'}, ${isWide(i, items.length) ? '100vw' : '50vw'}`}
                 />
               </PortfolioItem>
             </li>
@@ -71,7 +74,9 @@ export function Portfolio() {
         <div className="mt-20 flex flex-col items-start gap-6 md:mt-32 md:flex-row md:items-center md:justify-between">
           <p className="display text-[clamp(1.75rem,1rem+2.5vw,3rem)] tracking-[-0.03em]">
             Your event could be{' '}
-            <span className="serif normal-case italic tracking-normal text-lime">frame 08.</span>
+            <span className="serif normal-case italic tracking-normal text-lime">
+              frame {String(items.length + 1).padStart(2, '0')}.
+            </span>
           </p>
           <Button onClick={() => goToBooking()}>Let’s talk about your event</Button>
         </div>
@@ -83,10 +88,12 @@ export function Portfolio() {
 
 function PortfolioItem({
   index,
+  caption,
   onOpen,
   children,
 }: {
   index: number
+  caption?: string
   onOpen: () => void
   children: React.ReactNode
 }) {
@@ -97,7 +104,7 @@ function PortfolioItem({
       type="button"
       onClick={onOpen}
       data-cursor="Look closer"
-      aria-label={`Open photo ${index + 1} of ${photos.portfolio.length}`}
+      aria-label={`Open photo ${index + 1} of ${photos.portfolio.length}${caption ? `: ${caption}` : ''}`}
       className={`group block w-full text-left ${itemClass}`}
     >
       <div className="img-reveal overflow-hidden">
@@ -105,9 +112,14 @@ function PortfolioItem({
           {children}
         </div>
       </div>
-      <span className="label mt-3 flex justify-between text-[10px] text-ivory/40 transition-colors group-hover:text-ivory">
-        <span>({String(index + 1).padStart(2, '0')})</span>
-        <span className="opacity-0 transition-opacity group-hover:opacity-100">View ↗</span>
+      <span className="label mt-3 flex justify-between gap-4 text-[10px] text-ivory/45 transition-colors group-hover:text-ivory">
+        <span className="flex gap-3">
+          <span className="text-lime/80">({String(index + 1).padStart(2, '0')})</span>
+          {caption && <span>{caption}</span>}
+        </span>
+        <span className="hidden shrink-0 opacity-0 transition-opacity group-hover:opacity-100 md:inline">
+          View ↗
+        </span>
       </span>
     </button>
   )

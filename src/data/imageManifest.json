@@ -1,0 +1,52 @@
+{
+  "birthday": {
+    "width": 1893,
+    "height": 1893,
+    "widths": [640, 1024, 1600, 1893]
+  },
+  "concert-orchestra": {
+    "width": 1800,
+    "height": 1200,
+    "widths": [640, 1024, 1600, 1800]
+  },
+  "corporate": {
+    "width": 2500,
+    "height": 1667,
+    "widths": [640, 1024, 1600, 2200]
+  },
+  "fitness-opening": {
+    "width": 1604,
+    "height": 2400,
+    "widths": [640, 1024, 1604]
+  },
+  "gazprombank-eef": {
+    "width": 1333,
+    "height": 2000,
+    "widths": [640, 1024, 1333]
+  },
+  "hanukkah": {
+    "width": 2541,
+    "height": 1694,
+    "widths": [640, 1024, 1600, 2200]
+  },
+  "hc-admiral": {
+    "width": 1720,
+    "height": 2576,
+    "widths": [640, 1024, 1600, 1720]
+  },
+  "hero-portrait": {
+    "width": 1463,
+    "height": 2048,
+    "widths": [640, 1024, 1463]
+  },
+  "portrait-brick": {
+    "width": 1717,
+    "height": 2576,
+    "widths": [640, 1024, 1600, 1717]
+  },
+  "wedding-rain": {
+    "width": 853,
+    "height": 1280,
+    "widths": [640, 853]
+  }
+}

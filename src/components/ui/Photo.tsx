@@ -1,5 +1,5 @@
 import type { CSSProperties } from 'react'
-import type { Photo as PhotoData } from '../../data/photos'
+import { imageWidths, type Photo as PhotoData } from '../../data/photos'
 
 type Props = {
   photo: PhotoData
@@ -11,8 +11,6 @@ type Props = {
   fill?: boolean
   style?: CSSProperties
 }
-
-const widths = [800, 1400, 2000]
 
 /**
  * Renders a responsive AVIF/WebP picture, or — while no photo is supplied —
@@ -28,7 +26,9 @@ export function Photo({
   style,
 }: Props) {
   const box = fill ? 'absolute inset-0 h-full w-full' : 'relative w-full'
-  const ratio = fill ? undefined : { aspectRatio: `${photo.width} / ${photo.height}` }
+  const ratio = fill
+    ? undefined
+    : { aspectRatio: photo.ratio ?? `${photo.width} / ${photo.height}` }
 
   if (!photo.src) {
     return (
@@ -43,6 +43,8 @@ export function Photo({
     )
   }
 
+  const widths = imageWidths(photo.src)
+  const fallback = widths.find((w) => w >= 1024) ?? widths.at(-1)
   const set = (ext: string) =>
     widths.map((w) => `/images/${photo.src}-${w}.${ext} ${w}w`).join(', ')
   return (
@@ -50,7 +52,7 @@ export function Photo({
       <source type="image/avif" srcSet={set('avif')} sizes={sizes} />
       <source type="image/webp" srcSet={set('webp')} sizes={sizes} />
       <img
-        src={`/images/${photo.src}-1400.webp`}
+        src={`/images/${photo.src}-${fallback}.webp`}
         alt={photo.alt}
         width={photo.width}
         height={photo.height}
