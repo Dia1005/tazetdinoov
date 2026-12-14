@@ -266,14 +266,20 @@
     clip-path: inset(0);
   }
 }
+/* Header arrives after the flash (html.hero-lit is set by the hero) */
 .intro-down {
-  animation: intro-down 1s var(--ease-out-expo) 3.4s both;
+  opacity: 0;
+  transform: translateY(-100%);
+  transition:
+    opacity 1s var(--ease-out-expo) 0.7s,
+    transform 1s var(--ease-out-expo) 0.7s,
+    background-color 0.5s,
+    border-color 0.5s,
+    backdrop-filter 0.5s;
 }
-@keyframes intro-down {
-  from {
-    opacity: 0;
-    transform: translateY(-100%);
-  }
+.hero-lit .intro-down {
+  opacity: 1;
+  transform: none;
 }
 @media (prefers-reduced-motion: reduce) {
   .spotlight {
@@ -287,8 +293,7 @@
   .char {
     transform: none;
   }
-  .grid-lines span,
-  .intro-down {
+  .grid-lines span {
     animation: none;
   }
 }

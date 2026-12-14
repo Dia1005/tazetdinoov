@@ -24,7 +24,7 @@ export function Header() {
   return (
     <>
       <header
-        className={`intro-down fixed inset-x-0 top-0 z-50 transition-[background-color,backdrop-filter,border-color] duration-500 ${
+        className={`intro-down fixed inset-x-0 top-0 z-50 ${
           scrolled
             ? 'border-b border-ivory/8 bg-obsidian/90 backdrop-blur-md'
             : 'border-b border-transparent'
