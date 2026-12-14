@@ -13,6 +13,10 @@ type Props = {
   style?: CSSProperties
 }
 
+const base = import.meta.env.BASE_URL
+/** Set VITE_NO_AVIF=1 for builds whose host cannot serve AVIF (e.g. the preview link). */
+const withAvif = import.meta.env.VITE_NO_AVIF !== '1'
+
 /**
  * Renders a responsive AVIF/WebP picture, or — while no photo is supplied —
  * an art-directed empty frame. Never stretches: always object-fit: cover.
@@ -47,13 +51,13 @@ export function Photo({
   const widths = imageWidths(photo.src)
   const fallback = widths.find((w) => w >= 1024) ?? widths.at(-1)
   const set = (ext: string) =>
-    widths.map((w) => `/images/${photo.src}-${w}.${ext} ${w}w`).join(', ')
+    widths.map((w) => `${base}images/${photo.src}-${w}.${ext} ${w}w`).join(', ')
   return (
     <picture className={`${box} block overflow-hidden ${className}`} style={{ ...ratio, ...style }}>
-      <source type="image/avif" srcSet={set('avif')} sizes={sizes} />
+      {withAvif && <source type="image/avif" srcSet={set('avif')} sizes={sizes} />}
       <source type="image/webp" srcSet={set('webp')} sizes={sizes} />
       <img
-        src={`/images/${photo.src}-${fallback}.webp`}
+        src={`${base}images/${photo.src}-${fallback}.webp`}
         alt={photo.alt}
         width={photo.width}
         height={photo.height}
