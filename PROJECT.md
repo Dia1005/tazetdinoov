@@ -726,7 +726,7 @@ Do not introduce additional bright colors without a clear design reason.
 
 Recommended font system:
 
-Primary display font: Geologica (replaces Space Grotesk, which has no Cyrillic glyphs; Geologica keeps the geometric, slightly technical character with full Cyrillic support).
+Primary display font: Unbounded, slanted (client choice from their reference artwork; replaces Space Grotesk and Geologica). Accent colour: red #E3262C instead of lime (client choice).
 
 Owner-approved display name on the site: Даниил Тазетдинов (Cyrillic). The Latin handle "tazetdinoov" is used only in social links.
 
@@ -736,7 +736,7 @@ Optional editorial accent: Cormorant Garamond.
 
 Usage:
 
-* Geologica: headlines, navigation, large statements.
+* Unbounded: headlines, navigation, large statements.
 * Inter: body copy, forms, UI labels.
 * Cormorant Garamond: occasional expressive editorial moments.
 

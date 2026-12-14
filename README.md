@@ -2,7 +2,7 @@
 
 Single-page brand and booking site. The design brief and project rules are in [PROJECT.md](./PROJECT.md).
 
-The site is in Russian only. Stack: React 19, Vite, TypeScript, Tailwind CSS v4, Zod and Lucide. The fonts (Geologica, Inter and Cormorant Garamond, all with Cyrillic) are self-hosted through Fontsource. Animations use CSS plus IntersectionObserver and a small scroll-progress hook, with no animation library.
+The site is in Russian only. Stack: React 19, Vite, TypeScript, Tailwind CSS v4 and Lucide. The fonts (Unbounded, slanted for headings, Inter and Cormorant Garamond, all with Cyrillic) are self-hosted through Fontsource. Animations use CSS plus IntersectionObserver and a small scroll-progress hook, with no animation library.
 
 ## Run
 
@@ -48,7 +48,7 @@ Any static host works (Vercel, Netlify, GitHub Pages, your own nginx): `npm run 
 
 ## Easter eggs
 
-1. On desktop, a lime cursor shows labels over photos and cards.
+1. On desktop, a red cursor shows labels over photos and cards.
 2. The browser tab title changes when the visitor switches to another tab.
 3. Microcopy: "Scroll — the plot thickens", "Back to the beginning. Again?" and a 404 page that says "Wrong room. The party is next door."
 
