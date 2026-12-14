@@ -47,7 +47,7 @@
 .reveal-line {
   display: block;
   /* Mask only below the line: keeps Cyrillic diacritics (Й, Ё) and wide words intact */
-  clip-path: inset(-0.5em -100vw -0.08em -100vw);
+  clip-path: inset(-0.5em -100vw -0.3em -100vw);
 }
 .reveal-line > span {
   display: block;
@@ -143,105 +143,11 @@
   }
 }
 
-/* ── Hero entrance: a stage spotlight searches the dark, finds Daniil,
-      a camera flash pops and the light floods the frame. ── */
-@property --sx {
-  syntax: '<percentage>';
-  inherits: false;
-  initial-value: 43%;
-}
-@property --sy {
-  syntax: '<percentage>';
-  inherits: false;
-  initial-value: 22%;
-}
-@property --sr {
-  syntax: '<length>';
-  inherits: false;
-  initial-value: 0px;
-}
-.spotlight {
-  --sx: 43%;
-  --sy: 22%;
-  --sr: 160vmax;
-  -webkit-mask-image: radial-gradient(
-    circle at var(--sx) var(--sy),
-    #000 calc(var(--sr) * 0.5),
-    transparent var(--sr)
-  );
-  mask-image: radial-gradient(
-    circle at var(--sx) var(--sy),
-    #000 calc(var(--sr) * 0.5),
-    transparent var(--sr)
-  );
-  animation: spotlight 4.2s both;
-}
-@keyframes spotlight {
-  0% {
-    --sx: 16%;
-    --sy: 70%;
-    --sr: 0px;
-    animation-timing-function: cubic-bezier(0.3, 0, 0.2, 1);
-  }
-  8% {
-    --sx: 16%;
-    --sy: 70%;
-    --sr: 120px;
-    animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1);
-  }
-  26% {
-    --sx: 80%;
-    --sy: 48%;
-    --sr: 135px;
-    animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1);
-  }
-  43% {
-    --sx: 20%;
-    --sy: 32%;
-    --sr: 125px;
-    animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1);
-  }
-  60% {
-    --sx: 43%;
-    --sy: 22%;
-    --sr: 150px;
-  }
-  66% {
-    --sx: 43%;
-    --sy: 22%;
-    --sr: 150px;
-    animation-timing-function: cubic-bezier(0.7, 0, 0.2, 1);
-  }
-  100% {
-    --sx: 43%;
-    --sy: 22%;
-    --sr: 160vmax;
-  }
-}
-/* Camera flash at the moment the light lands */
-.hero-flash {
-  background: var(--color-ivory);
-  mix-blend-mode: screen;
-  opacity: 0;
-  animation: flash 4.2s both;
-}
-@keyframes flash {
-  0%,
-  62% {
-    opacity: 0;
-  }
-  63.5% {
-    opacity: 0.75;
-  }
-  80%,
-  100% {
-    opacity: 0;
-  }
-}
+/* ── Hero entrance ── */
 /* Name: letters jump up one by one */
 .char-line {
   display: block;
-  clip-path: inset(-0.5em -100vw -0.08em -100vw);
+  clip-path: inset(-0.5em -100vw -0.3em -100vw);
 }
 .char {
   display: inline-block;
@@ -271,8 +177,8 @@
   opacity: 0;
   transform: translateY(-100%);
   transition:
-    opacity 1s var(--ease-out-expo) 0.7s,
-    transform 1s var(--ease-out-expo) 0.7s,
+    opacity 1s var(--ease-out-expo) 0.9s,
+    transform 1s var(--ease-out-expo) 0.9s,
     background-color 0.5s,
     border-color 0.5s,
     backdrop-filter 0.5s;
@@ -282,14 +188,6 @@
   transform: none;
 }
 @media (prefers-reduced-motion: reduce) {
-  .spotlight {
-    animation: none;
-    -webkit-mask-image: none;
-    mask-image: none;
-  }
-  .hero-flash {
-    display: none;
-  }
   .char {
     transform: none;
   }

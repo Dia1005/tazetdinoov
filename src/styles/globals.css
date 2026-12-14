@@ -76,8 +76,9 @@
     font-style: italic;
     font-synthesis: style;
     letter-spacing: -0.04em;
-    line-height: 0.9;
-    text-transform: uppercase;
+    line-height: 0.95;
+    /* Lowercase, like the client's «ханука 2026» artwork */
+    text-transform: lowercase;
   }
   .serif {
     font-family: var(--font-serif);
