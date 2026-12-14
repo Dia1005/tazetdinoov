@@ -9,19 +9,7 @@ import { Photo } from '../ui/Photo'
 import { RevealText } from '../ui/RevealText'
 import { SectionLabel } from '../ui/SectionLabel'
 
-/** Editorial placement for each slot on the 12-column desktop grid. */
-const layout = [
-  'md:col-span-7',
-  'md:col-span-4 md:col-start-9 md:mt-40',
-  'md:col-span-4 md:col-start-2 md:-mt-24',
-  'md:col-span-6 md:col-start-7 md:mt-24',
-  'md:col-span-3 md:col-start-1 md:mt-16',
-  'md:col-span-4 md:col-start-5 md:mt-40',
-  'md:col-span-3 md:col-start-10 md:mt-8',
-  'md:col-span-12 md:mt-16',
-]
-const sizes = ['58vw', '34vw', '34vw', '50vw', '25vw', '34vw', '25vw', '100vw']
-/** Full-width on mobile: the lead frame and the closing panorama. */
+/** Full row on every screen: the lead frame and the closing panorama. */
 const isWide = (i: number, total: number) => i === 0 || i === total - 1
 /** A photo's frame height as a share of its width, e.g. "66.7%". */
 const frame = (p: PhotoData) => {
@@ -60,27 +48,31 @@ export function Portfolio() {
           </p>
         </div>
 
-        <ul className="grid grid-cols-2 gap-3 md:grid-cols-12 md:gap-6">
+        <ul className="grid grid-cols-2 gap-3 md:grid-cols-3 md:gap-6">
           {items.map((photo, i) => (
             <li
               key={photo.id}
-              className={`${isWide(i, items.length) ? 'col-span-2' : ''} ${layout[i] ?? 'md:col-span-4'}`}
+              className={isWide(i, items.length) ? 'col-span-2 md:col-span-3' : ''}
             >
               <PortfolioItem index={i} caption={photo.caption} onOpen={() => setOpen(i)}>
-                {/* Phones: equal 4:5 tiles in pairs. Desktop: each photo's own proportions. */}
+                {/* Even grid: equal 4:5 tiles; the first and last photos span the row. */}
                 <div
                   className="relative h-0 pb-[var(--r-m)] md:pb-[var(--r-d)]"
                   style={
                     {
                       '--r-m': isWide(i, items.length) ? frame(photo) : '125%',
-                      '--r-d': frame(photo),
+                      '--r-d': !isWide(i, items.length)
+                        ? '125%'
+                        : i === 0
+                          ? '56.25%'
+                          : frame(photo),
                     } as React.CSSProperties
                   }
                 >
                   <Photo
                     photo={photo}
                     fill
-                    sizes={`(min-width: 768px) ${sizes[i] ?? '34vw'}, ${isWide(i, items.length) ? '100vw' : '50vw'}`}
+                    sizes={isWide(i, items.length) ? '100vw' : '(min-width: 768px) 33vw, 50vw'}
                   />
                 </div>
               </PortfolioItem>
