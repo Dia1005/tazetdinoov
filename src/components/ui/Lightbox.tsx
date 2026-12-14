@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef } from 'react'
+import { createPortal } from 'react-dom'
 import { ArrowLeft, ArrowRight, X } from 'lucide-react'
 import type { Photo as PhotoData } from '../../data/photos'
 import { Photo } from './Photo'
@@ -58,7 +59,8 @@ export function Lightbox({ items, index, onChange }: Props) {
   if (!open) return null
   const photo = items[index]
 
-  return (
+  // Rendered at the end of <body>: no section styling can clip or cover it.
+  return createPortal(
     <div
       ref={dialogRef}
       role="dialog"
@@ -96,10 +98,10 @@ export function Lightbox({ items, index, onChange }: Props) {
           className="relative flex h-full max-h-full w-full items-center justify-center motion-safe:animate-[lbIn_0.6s_var(--ease-out-expo)]"
         >
           <div
-            className="relative max-h-full max-w-full"
+            className="relative"
             style={{
               aspectRatio: `${photo.width} / ${photo.height}`,
-              height: 'min(100%, calc((100vw - 2rem) * ' + photo.height / photo.width + '))',
+              width: `min(100vw - 2rem, (100dvh - 9rem) * ${photo.width / photo.height})`,
             }}
             onClick={(e) => e.stopPropagation()}
           >
@@ -126,6 +128,7 @@ export function Lightbox({ items, index, onChange }: Props) {
         )}
       </div>
       <p className="label pb-5 text-center text-ivory/40 md:hidden">{ui.gallery.swipe}</p>
-    </div>
+    </div>,
+    document.body,
   )
 }

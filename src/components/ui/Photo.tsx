@@ -31,6 +31,16 @@ export function Photo({
   style,
 }: Props) {
   const box = fill ? 'absolute inset-0 h-full w-full' : 'relative w-full'
+  // The <img> is pinned to its frame with inline styles, so no browser can fall
+  // back to the file's intrinsic size and spill the photo past the frame.
+  const pin: CSSProperties = {
+    position: 'absolute',
+    inset: 0,
+    width: '100%',
+    height: '100%',
+    maxWidth: 'none',
+    objectPosition: photo.focus ?? '50% 30%',
+  }
   const ratio = fill
     ? undefined
     : { aspectRatio: photo.ratio ?? `${photo.width} / ${photo.height}` }
@@ -53,7 +63,14 @@ export function Photo({
   const set = (ext: string) =>
     widths.map((w) => `${base}images/${photo.src}-${w}.${ext} ${w}w`).join(', ')
   return (
-    <picture className={`${box} block overflow-hidden ${className}`} style={{ ...ratio, ...style }}>
+    <picture
+      className={`${box} block overflow-hidden ${className}`}
+      style={{
+        ...(fill ? { position: 'absolute', inset: 0 } : { position: 'relative' }),
+        ...ratio,
+        ...style,
+      }}
+    >
       {withAvif && <source type="image/avif" srcSet={set('avif')} sizes={sizes} />}
       <source type="image/webp" srcSet={set('webp')} sizes={sizes} />
       <img
@@ -65,7 +82,7 @@ export function Photo({
         fetchPriority={priority ? 'high' : 'auto'}
         decoding="async"
         className={`h-full w-full object-cover ${imgClassName}`}
-        style={{ objectPosition: photo.focus ?? '50% 30%' }}
+        style={pin}
       />
     </picture>
   )

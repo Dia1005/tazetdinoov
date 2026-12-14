@@ -25,12 +25,12 @@ export function Hero() {
     >
       {/* Portrait + halo: drift apart on scroll, like the reference */}
       <div
-        className="pointer-events-none absolute inset-x-0 top-[calc(var(--header-h)+2vh)] -z-10 mx-auto h-[62svh] w-[min(92vw,520px)] md:left-auto md:right-[6vw] md:top-[12vh] md:h-[80vh] md:w-[min(40vw,620px)]"
+        className="pointer-events-none absolute inset-x-0 top-0 -z-10 mx-auto h-[82svh] w-full md:left-auto md:right-[6vw] md:top-[12vh] md:h-[80vh] md:w-[min(40vw,620px)]"
         style={{ transform: 'translate3d(0, calc(var(--p, 0) * 18vh), 0)' }}
       >
         <div
           aria-hidden
-          className="halo left-[-14%] top-[4%] w-[78%] opacity-0 transition-[opacity,scale] delay-500 duration-[1600ms] ease-[var(--ease-out-expo)] [scale:0.7] [.is-in_&]:opacity-100 [.is-in_&]:[scale:1]"
+          className="halo hidden md:block left-[-14%] top-[4%] w-[78%] opacity-0 transition-[opacity,scale] delay-500 duration-[1600ms] ease-[var(--ease-out-expo)] [scale:0.7] [.is-in_&]:opacity-100 [.is-in_&]:[scale:1]"
           style={{
             translate: 'calc(var(--p, 0) * -40%) calc(var(--p, 0) * -20%)',
             rotate: 'calc(var(--p, 0) * -40deg)',
@@ -45,7 +45,14 @@ export function Hero() {
             data-cursor={ui.cursor.hero}
             style={{ scale: 'calc(1 + var(--p, 0) * 0.12)' }}
           >
-            <Photo photo={photos.hero} fill priority sizes="(min-width: 768px) 40vw, 92vw" />
+            <Photo
+              photo={photos.hero}
+              fill
+              priority
+              sizes="(min-width: 768px) 40vw, 100vw"
+              imgClassName="origin-[45%_22%] scale-[1.14] md:scale-100"
+            />
+            <div className="absolute inset-x-0 top-0 h-36 bg-gradient-to-b from-obsidian/80 to-transparent md:hidden" />
             <div className="absolute inset-0 bg-gradient-to-t from-obsidian via-transparent to-transparent md:via-obsidian/0" />
             <div className="absolute inset-y-0 left-0 hidden w-1/3 bg-gradient-to-r from-obsidian/90 to-transparent md:block" />
           </div>
