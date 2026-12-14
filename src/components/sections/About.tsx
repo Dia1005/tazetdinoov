@@ -35,7 +35,10 @@ export function About() {
           id="about-title"
         />
 
-        <div ref={scroll} className="mt-16 grid gap-12 md:mt-24 md:grid-cols-12 md:gap-8">
+        <div
+          ref={scroll}
+          className="mt-16 grid grid-cols-1 gap-12 md:mt-24 md:grid-cols-12 md:gap-8"
+        >
           <div className="relative md:col-span-6 md:col-start-1">
             <div className="img-reveal" data-cursor={ui.cursor.about}>
               <Photo photo={photos.about} sizes="(min-width: 768px) 45vw, 100vw" />

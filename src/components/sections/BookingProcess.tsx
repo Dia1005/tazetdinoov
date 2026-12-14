@@ -24,7 +24,7 @@ export function BookingProcess() {
           lineClasses={['', 'md:pl-[24vw]']}
         />
 
-        <ol className="relative mt-16 grid gap-12 md:mt-28 md:grid-cols-3 md:gap-8">
+        <ol className="relative mt-16 grid grid-cols-1 gap-12 md:mt-28 md:grid-cols-3 md:gap-8">
           <span
             aria-hidden
             className="absolute left-[11px] top-3 bottom-3 w-px origin-top scale-y-0 bg-obsidian/20 transition-transform duration-[1600ms] ease-[var(--ease-out-expo)] [.is-in_&]:scale-y-100 md:inset-x-0 md:bottom-auto md:left-0 md:top-[11px] md:h-px md:w-full md:origin-left md:scale-x-0 md:scale-y-100 md:[.is-in_&]:scale-x-100"

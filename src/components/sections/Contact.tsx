@@ -59,7 +59,10 @@ export function Contact() {
       aria-labelledby="contact-title"
       className="on-dark relative py-24 md:py-40"
     >
-      <div ref={viewRef} className={`wrap grid gap-14 md:grid-cols-12 md:gap-8 ${viewClass}`}>
+      <div
+        ref={viewRef}
+        className={`wrap grid grid-cols-1 gap-14 md:grid-cols-12 md:gap-8 ${viewClass}`}
+      >
         <div className="md:col-span-5">
           <SectionLabel index="06" className="mb-8 text-ivory/60">
             {contact.label}

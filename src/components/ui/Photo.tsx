@@ -41,9 +41,12 @@ export function Photo({
     maxWidth: 'none',
     objectPosition: photo.focus ?? '50% 30%',
   }
-  const ratio = fill
+  // Frame proportions via padding (works in every Safari, unlike aspect-ratio
+  // on items whose size also depends on the image file).
+  const [rw, rh] = (photo.ratio ?? `${photo.width} / ${photo.height}`).split('/').map(Number)
+  const ratio: CSSProperties | undefined = fill
     ? undefined
-    : { aspectRatio: photo.ratio ?? `${photo.width} / ${photo.height}` }
+    : { height: 0, paddingBottom: `${(rh / rw) * 100}%` }
 
   if (!photo.src) {
     return (

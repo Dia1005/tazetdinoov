@@ -83,7 +83,7 @@ export function Hero() {
           </span>
         </h1>
 
-        <div className="mt-8 grid items-end gap-8 md:mt-10 md:grid-cols-12">
+        <div className="mt-8 grid grid-cols-1 items-end gap-8 md:mt-10 md:grid-cols-12">
           <p
             className="serif fade-up text-balance text-[clamp(1.75rem,1rem+2.4vw,3rem)] italic leading-[1.02] md:col-span-5"
             style={{ '--d': '1750ms' } as React.CSSProperties}

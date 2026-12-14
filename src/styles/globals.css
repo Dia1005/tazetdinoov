@@ -268,3 +268,8 @@
   background: var(--color-ivory);
   color: var(--color-obsidian);
 }
+
+/* Grid children never grow wider than their track because of an image's file size */
+.grid > * {
+  min-width: 0;
+}

@@ -7,7 +7,7 @@ import { SocialLinks } from '../ui/SocialLinks'
 export function Footer() {
   return (
     <footer className="relative overflow-hidden border-t border-ivory/10 pt-20 md:pt-28">
-      <div className="wrap grid gap-12 md:grid-cols-12">
+      <div className="wrap grid grid-cols-1 gap-12 md:grid-cols-12">
         <div className="md:col-span-5">
           <p className="serif text-3xl italic text-ivory/80 md:text-4xl">{footer.tagline}</p>
         </div>

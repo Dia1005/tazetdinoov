@@ -23,7 +23,7 @@ export function EventFormats() {
       className="on-dark relative py-24 md:py-40"
     >
       <div ref={viewRef} className={`wrap ${viewClass}`}>
-        <div className="grid gap-8 md:grid-cols-12 md:items-end">
+        <div className="grid grid-cols-1 gap-8 md:grid-cols-12 md:items-end">
           <div className="md:col-span-8">
             <SectionLabel index="02" className="mb-8 text-ivory/60">
               {formats.label}
@@ -43,18 +43,18 @@ export function EventFormats() {
           </p>
         </div>
 
-        <ul className="mt-16 grid gap-5 sm:grid-cols-2 md:mt-24 lg:grid-cols-4 lg:gap-6">
+        <ul className="mt-16 grid grid-cols-1 gap-5 sm:grid-cols-2 md:mt-24 lg:grid-cols-4 lg:gap-6">
           {formats.items.map((item, i) => (
             <li
               key={item.id}
-              className={`fade-up ${i % 2 ? 'lg:translate-y-20' : ''}`}
+              className={`fade-up min-w-0 ${i % 2 ? 'lg:translate-y-20' : ''}`}
               style={{ '--i': i + 2 } as React.CSSProperties}
             >
               <button
                 type="button"
                 onClick={() => goToContact(formatValue[item.id])}
                 data-cursor={ui.cursor.format}
-                className="group relative flex h-full w-full flex-col overflow-hidden border border-ivory/10 bg-graphite/40 text-left transition-colors duration-500 hover:border-lime/60"
+                className="group relative flex h-full w-full min-w-0 flex-col overflow-hidden border border-ivory/10 bg-graphite/40 text-left transition-colors duration-500 hover:border-lime/60"
                 aria-label={`${item.title}: ${item.text} ${formats.cardAction}.`}
               >
                 <div className="flex items-start justify-between p-5">
@@ -65,7 +65,7 @@ export function EventFormats() {
                     <ArrowUpRight size={18} aria-hidden />
                   </span>
                 </div>
-                <div className="relative mx-5 aspect-[4/4.4] overflow-hidden">
+                <div className="relative mx-5 h-0 overflow-hidden pb-[110%]">
                   <div className="absolute inset-0 transition-transform duration-[1200ms] ease-[var(--ease-out-expo)] group-hover:scale-[1.06]">
                     <Photo
                       photo={item.photo}
