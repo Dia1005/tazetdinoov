@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { portfolio, ui } from '../../data/siteContent'
-import { photos } from '../../data/photos'
+import { photos, type Photo as PhotoData } from '../../data/photos'
 import { useInView } from '../../hooks/useInView'
 import { goToContact } from '../../lib/events'
 import { Button } from '../ui/Button'
@@ -23,6 +23,11 @@ const layout = [
 const sizes = ['58vw', '34vw', '34vw', '50vw', '25vw', '34vw', '25vw', '100vw']
 /** Full-width on mobile: the lead frame and the closing panorama. */
 const isWide = (i: number, total: number) => i === 0 || i === total - 1
+/** A photo's frame height as a share of its width, e.g. "66.7%". */
+const frame = (p: PhotoData) => {
+  const [w, h] = (p.ratio ?? `${p.width} / ${p.height}`).split('/').map(Number)
+  return `${((h / w) * 100).toFixed(2)}%`
+}
 
 export function Portfolio() {
   const { ref: viewRef, className: viewClass } = useInView<HTMLDivElement>({
@@ -62,10 +67,22 @@ export function Portfolio() {
               className={`${isWide(i, items.length) ? 'col-span-2' : ''} ${layout[i] ?? 'md:col-span-4'}`}
             >
               <PortfolioItem index={i} caption={photo.caption} onOpen={() => setOpen(i)}>
-                <Photo
-                  photo={photo}
-                  sizes={`(min-width: 768px) ${sizes[i] ?? '34vw'}, ${isWide(i, items.length) ? '100vw' : '50vw'}`}
-                />
+                {/* Phones: equal 4:5 tiles in pairs. Desktop: each photo's own proportions. */}
+                <div
+                  className="relative h-0 pb-[var(--r-m)] md:pb-[var(--r-d)]"
+                  style={
+                    {
+                      '--r-m': isWide(i, items.length) ? frame(photo) : '125%',
+                      '--r-d': frame(photo),
+                    } as React.CSSProperties
+                  }
+                >
+                  <Photo
+                    photo={photo}
+                    fill
+                    sizes={`(min-width: 768px) ${sizes[i] ?? '34vw'}, ${isWide(i, items.length) ? '100vw' : '50vw'}`}
+                  />
+                </div>
               </PortfolioItem>
             </li>
           ))}

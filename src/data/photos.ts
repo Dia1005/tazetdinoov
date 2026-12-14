@@ -123,6 +123,7 @@ export const photos = {
     ),
     photo('concert', 'concert-orchestra', 'Даниил ведёт концерт с оркестром', {
       caption: 'Концерт школы Наталии Кучмей с оркестром',
+      focus: '47% 40%',
     }),
     photo('admiral', 'hc-admiral', 'Даниил с талисманом ХК «Адмирал»', {
       caption: 'Мероприятие для болельщиков ХК «Адмирал»',
