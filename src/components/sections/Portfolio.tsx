@@ -83,7 +83,7 @@ export function Portfolio() {
         <div className="mt-20 flex flex-col items-start gap-6 md:mt-32 md:flex-row md:items-center md:justify-between">
           <p className="display text-[clamp(1.35rem,0.8rem+1.9vw,2.3rem)] tracking-[-0.03em]">
             {portfolio.closingLead}{' '}
-            <span className="serif normal-case italic tracking-normal text-accent">
+            <span className="uppercase text-accent">
               {portfolio.closingFrame}
             </span>
           </p>
