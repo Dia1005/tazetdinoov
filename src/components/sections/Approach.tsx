@@ -88,14 +88,6 @@ export function Approach() {
             })}
           </ol>
         </div>
-
-        {/* Progress rail */}
-        <div
-          aria-hidden
-          className="absolute bottom-10 left-[var(--gutter)] hidden h-px w-40 bg-ivory/15 md:block"
-        >
-          <div className="h-full origin-left bg-accent" style={{ scale: 'var(--p, 0) 1' }} />
-        </div>
       </div>
     </section>
   )
