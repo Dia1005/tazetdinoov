@@ -30,7 +30,7 @@ export function Approach() {
         {/* Portrait */}
         <div
           className="pointer-events-none absolute right-[4vw] top-[14vh] hidden h-[76vh] w-[min(34vw,520px)] md:block"
-          style={{ translate: 'calc((0.5 - var(--p, 0)) * 14vw) calc(var(--p, 0) * -6vh)' }}
+          style={{ translate: '0 calc(var(--p, 0) * -6vh)' }}
           aria-hidden
         >
           <div className="absolute inset-0" style={{ scale: 'calc(1.08 - var(--p, 0) * 0.08)' }}>
@@ -50,7 +50,7 @@ export function Approach() {
             {approach.heading} <span className="text-accent">{approach.headingAccent}</span>
           </h2>
 
-          <ol className="relative flex flex-col gap-10 md:max-w-[58vw] md:gap-[4.5vh]">
+          <ol className="relative flex flex-col gap-10 md:max-w-[calc(96vw_-_min(34vw,520px)_-_var(--gutter)_-_3rem)] md:gap-[4.5vh]">
             {approach.principles.map((p, i) => {
               const start = 0.08 + (i * 0.8) / n
               const vars = {
