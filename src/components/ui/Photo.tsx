@@ -67,7 +67,7 @@ export function Photo({
     widths.map((w) => `${base}images/${photo.src}-${w}.${ext} ${w}w`).join(', ')
   return (
     <picture
-      className={`${box} block overflow-hidden ${className}`}
+      className={`${box} block overflow-hidden bg-[rgb(128_128_128/0.14)] ${className}`}
       style={{
         ...(fill ? { position: 'absolute', inset: 0 } : { position: 'relative' }),
         ...ratio,

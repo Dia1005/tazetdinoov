@@ -15,7 +15,7 @@ export function About() {
     <section
       id="about"
       aria-labelledby="about-title"
-      className="light on-light relative z-[2] overflow-hidden py-24 md:py-40"
+      className="light on-light relative z-[2] overflow-x-clip py-24 md:py-40"
     >
       <div ref={viewRef} className={`wrap ${viewClass}`}>
         <div className="flex items-start justify-between">
@@ -39,17 +39,15 @@ export function About() {
           ref={scroll}
           className="mt-16 grid grid-cols-1 gap-12 md:mt-24 md:grid-cols-12 md:gap-8"
         >
-          <div className="relative md:col-span-6 md:col-start-1">
-            <div className="img-reveal" data-cursor={ui.cursor.about}>
-              <Photo photo={photos.about} sizes="(min-width: 768px) 45vw, 100vw" />
+          <div className="relative md:sticky md:top-[calc(var(--header-h)+2rem)] md:col-span-6 md:col-start-1 md:self-start">
+            <div data-cursor={ui.cursor.about}>
+              <Photo photo={photos.about} priority sizes="(min-width: 768px) 45vw, 100vw" />
             </div>
             <div
               className="absolute -bottom-10 right-[-6%] w-[42%] border-[6px] border-ivory md:-right-[18%] md:w-[44%]"
               style={{ translate: '0 calc((0.5 - var(--p, 0.5)) * 120px)' }}
             >
-              <div className="img-reveal" style={{ '--d': '300ms' } as React.CSSProperties}>
-                <Photo photo={photos.aboutDetail} sizes="20vw" />
-              </div>
+              <Photo photo={photos.aboutDetail} priority sizes="20vw" />
             </div>
           </div>
 
