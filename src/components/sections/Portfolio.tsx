@@ -84,7 +84,7 @@ export function Portfolio() {
           <p className="display text-[clamp(1.35rem,0.8rem+1.9vw,2.3rem)] tracking-[-0.03em]">
             {portfolio.closingLead}{' '}
             <span className="serif normal-case italic tracking-normal text-accent">
-              {portfolio.closingFrame} {String(items.length + 1).padStart(2, '0')}.
+              {portfolio.closingFrame}
             </span>
           </p>
           <Button onClick={() => goToContact()}>{portfolio.cta}</Button>

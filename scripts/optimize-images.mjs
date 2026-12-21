@@ -47,8 +47,8 @@ const label = Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="640" h
   <text x="64" y="110" class="l">ВЕДУЩИЙ МЕРОПРИЯТИЙ</text>
   <text x="60" y="380" class="d">ДАНИИЛ</text>
   <text x="60" y="456" class="d">ТАЗЕТДИНОВ</text>
-  <text x="64" y="530" class="s">Праздники не обязаны</text>
-  <text x="64" y="572" class="s">быть скучными.</text>
+  <text x="64" y="530" class="s">Скучно не будет.</text>
+  <text x="64" y="572" class="s">Обещаю.</text>
 </svg>`)
 await sharp({ create: { width: 1200, height: 630, channels: 3, background: '#101010' } })
   .composite([
